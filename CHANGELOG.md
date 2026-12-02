@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Proposal: capability 28, `biped_seats`: OpenSauce's seats on bipeds,
+  which the game's own seat messages name. No message of its own; a host
+  lets units take a biped's seat only while every machine in its game has
+  it ([peer.md](peer.md#biped-seats), [registry.md](registry.md),
+  registry.json). Built in Chupathingy, not released yet.
 - Proposal: capability 27, `grenade_counts`, and message 42,
   GRENADE_COUNTS (host to client): a unit's third and fourth grenade
   counts, for OpenSauce maps with four grenade types
