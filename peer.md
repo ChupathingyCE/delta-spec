@@ -106,6 +106,7 @@ How Delta's versions meet the game protocol's: [versioning.md](versioning.md).
 | 25 | `game_modes` | the game modes layer ([modes.md](https://github.com/ChupathingyCE/chupathingyce/blob/main/docs/modes.md)): OpenCE's game types played by their version 35 rules. Which modes a machine plays rides in the modes field of its HELLO and WELCOME (bit 0 SWAT, 1 Hardcore, 2 Gun Game, 3 Infection), so one bit serves them all. Room-wide for a game of a mode: a host playing one drops every Delta machine without the capability or that mode's bit, and every machine without Delta when the host announces a number before 35 (it would read a record without the mode); a machine without Delta of 35 or later plays by its own code. See "Game modes" |
 | 26 | `lobby_ready` | the game lobby's READY: a client says whether its player is ready (LOBBY_READY), the host says who is and whether it started the countdown (LOBBY_STATE); see "Lobby ready". A player host offers it while its lobby is up; a dedicated server never does. A machine without it counts as ready |
 | 27 | `grenade_counts` | proposal: a unit's third and fourth grenade counts (GRENADE_COUNTS), which the game's messages leave out: an OpenSauce map may list four grenade types. A host sends them only to clients that agreed to it, while its map has more than two grenade types |
+| 28 | `biped_seats` | proposal: OpenSauce's seats on bipeds. On an OpenSauce map a unit may ride a biped's seat, which the game's own seat messages name. No message of its own. A host lets a unit take a biped's seat only while every machine in its game has it; see "Biped seats" |
 
 `platform` is the one capability a port needs for plain cross-play. Bits 5
 and 9 were retired before use: never set them. Bits 12 (`ping`) and 18
@@ -1273,6 +1274,27 @@ the map and the report):
   its scripts (so they decide as the host's did), then goes at the tick
   after the next. A name the host never had an object of is not listed,
   and the client keeps its own copy of it as above.
+
+## Biped seats
+
+Seats on bipeds, over `biped_seats` (bit 28, a proposal). OpenSauce lets a
+biped have seats, and an OpenSauce map's scripts send units into them. The
+game's own messages say which unit sits in which seat of which unit, a
+biped's as a vehicle's; a machine that doesn't know biped seats drops such
+a seat entry, and its copy of the rider stands where its own game last had
+it. The capability adds no message: it says that a machine takes these
+entries.
+
+- **The host** lets a unit take a biped's seat, and sends its AI into one,
+  only while every machine in its game has `biped_seats`. While any machine
+  lacks it (a machine without Delta, an older build, a port that does not
+  offer it), a biped's seats are refused and the scripts' orders into them
+  are passed over; vehicles' seats are as always.
+- **A client** that offers it takes a rider entering a biped's seat on an
+  OpenSauce map, with the same identity, seat and attachment checks as for
+  a vehicle. Boarding, ejecting and mounted animations, their key frame
+  effects and a seated player's melee run on the host alone; a client sees
+  the seat changes and the damage.
 
 ## Verified names
 

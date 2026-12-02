@@ -381,6 +381,13 @@
       "status": "proposal",
       "ports_never_send": false,
       "note": "a unit's third and fourth grenade counts, plus GRENADE_COUNTS (42); built in Chupathingy, not released"
+    },
+    {
+      "bit": 28,
+      "name": "biped_seats",
+      "status": "proposal",
+      "ports_never_send": false,
+      "note": "OpenSauce's seats on bipeds; no message of its own. A host lets units take a biped's seat only while every machine in its game has it; built in Chupathingy, not released"
     }
   ],
   "wires": {
