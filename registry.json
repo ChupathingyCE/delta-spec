@@ -374,6 +374,13 @@
       "name": "lobby_ready",
       "status": "in use",
       "ports_never_send": false
+    },
+    {
+      "bit": 27,
+      "name": "grenade_counts",
+      "status": "proposal",
+      "ports_never_send": false,
+      "note": "a unit's third and fourth grenade counts, plus GRENADE_COUNTS (42); built in Chupathingy, not released"
     }
   ],
   "wires": {
@@ -1283,6 +1290,12 @@
       "name": "LOBBY_STATE",
       "direction": "host to client",
       "capability": "lobby_ready"
+    },
+    {
+      "type": 42,
+      "name": "GRENADE_COUNTS",
+      "direction": "host to client",
+      "capability": "grenade_counts"
     }
   ],
   "map_families": [

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Proposal: capability 27, `grenade_counts`, and message 42,
+  GRENADE_COUNTS (host to client): a unit's third and fourth grenade
+  counts, for OpenSauce maps with four grenade types
+  ([peer.md](peer.md#capability-registry), [registry.md](registry.md),
+  registry.json). Built in Chupathingy, not released yet.
 - Account marks: the device certificate's capabilities field keeps bits 0
   to 23 for capabilities, and its top byte holds marks the issuing network
   vouches for about the account. Mark 0x01000000 is `developer`. A mark
