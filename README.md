@@ -86,6 +86,7 @@ Delta is one name for parts that cross different trust boundaries:
 | --- | --- | --- | --- |
 | **Delta Peer** | machines in one game | Delta's own messages beside the game protocol: the handshake, capabilities, and the extras | [peer.md](peer.md) |
 | **Delta List** | a host, and the site | announcing and listing games | [list.md](list.md) |
+| [signal-v5.md](signal-v5.md) | proposal: join signaling's version 5, where only the joiner and the host can read each other's addresses |
 | **Delta Stats** | a host or player, and the site | end-of-game reports and the event stream | [stats.md](stats.md) |
 | **Delta Control** | an admin or moderator, and a server | roles, commands, the control API, in-game moderation | [control.md](control.md) |
 | **Delta Link** | a player or server, and the site | profiles, devices, linking with a code, clans | [link.md](link.md) |
