@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Proposal: join signaling's version 5 ([signal-v5.md](signal-v5.md)): a
+  JOIN's hello carries no addresses, and each machine's addresses are boxed
+  for the other alone. Negotiated only; versions 3 and 4 are unchanged.
+  Capability 29, `signal_v5`, on Delta List only. Built in Chupathingy,
+  not released yet.
 - Proposal: capability 28, `biped_seats`: OpenSauce's seats on bipeds,
   which the game's own seat messages name. No message of its own; a host
   lets units take a biped's seat only while every machine in its game has
