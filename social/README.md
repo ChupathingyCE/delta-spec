@@ -36,6 +36,7 @@ Text on these pages is licensed CC BY 4.0.
 | [clans.md](clans.md) | membership, ranks, tags, invites, emblems | yes |
 | [platform.md](platform.md) | platform keys, where they show, icons | no |
 | [moderation.md](moderation.md) | mutes, blocks, reports, host and server moderators, ban lists | per server: no. Accounts, report forwarding, shared lists: yes |
+| [matchmaking.md](matchmaking.md) | proposal: playlists, the queue, pool servers, match tickets, results | the queue and pool: a network. Guests may play. The ticket: peer to peer |
 | [comparison.md](comparison.md) | each feature in Chupathingy, in another project's description, and what isn't in the spec yet | |
 
 ## What an implementation needs

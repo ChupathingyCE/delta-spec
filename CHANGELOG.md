@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Proposal: matchmaking ([social/matchmaking.md](social/matchmaking.md)):
+  playlists, the client's `/v1/match`, pool servers reserved over Delta
+  Control, and capability 29 `match_ticket` with message 43 MATCH_TICKET
+  (client to host), the network's signed ticket for a player's place in a
+  match ([peer.md](peer.md#capability-registry), [registry.md](registry.md),
+  registry.json). Built in Chupathingy, not released yet.
 - Proposal: capability 28, `biped_seats`: OpenSauce's seats on bipeds,
   which the game's own seat messages name. No message of its own; a host
   lets units take a biped's seat only while every machine in its game has
