@@ -108,12 +108,16 @@ server checks by its own clock and treats every slot as a guest's.
 - The server makes a fresh invite for each match and reports it in
   `invite`. Only the match's players are given it.
 - It lets in only machines that show a good ticket, and puts their players
-  on the ticket's team. A machine without one is dropped: within 10 seconds
-  of joining while the match waits for its players (at once if the
-  match's players need the places it takes), within 3 seconds while the
-  game is played, and at once if it was refused before in the match. A
-  profile's slot takes only a machine whose first player is verified
-  (Delta Peer's `identity`, a bound proof) as that account.
+  on the ticket's team. A good ticket is always looked at first. A machine
+  without one is dropped: within 10 seconds of joining while the match
+  waits for its players, within 3 seconds while the game is played, and at
+  once when the game is full and machines without a ticket would push out
+  a reserved player. One dropped before in the match for showing no ticket
+  gets 2 seconds when it comes back; nothing else (a failed check, a taken
+  slot, a proof that never came) is held against a machine. A profile's
+  slot takes only a machine whose first player is verified (Delta Peer's
+  `identity`, a bound proof) as that account; the server waits well past
+  Delta Peer's proof gap for it (Chupathingy: 30 seconds).
 - Each player's numbers are kept with the slot their machine was let in
   to, so two who quit, or one who quit and came back, are never counted
   for another account.
@@ -168,7 +172,9 @@ The server keeps the result in its status until `match_done`:
 A player who never came is listed with `"arrived": false`, and with
 `"no_show": true` only when the server waited the whole 45 seconds for
 them; that is the only way a player is a no-show. A match called off
-because a server went away or a player couldn't reach it marks nobody.
+because a server went away marks nobody; one called off because a player
+couldn't reach it marks only that player's `failed` (no dodge or no-show
+for anyone).
 `completed: false` comes with a `reason` (`no_players`). Networks keep
 results with the players' accounts or guest IDs, the playlist, the teams,
 scores, and quit, dodge, no-show and couldn't-reach flags, so skill
