@@ -44,12 +44,25 @@ player key or a device token; a copy with no account is a guest), with
 | --- | --- |
 | `""` | a poll: the client asks every 3 seconds while searching or matched |
 | `search` | the party's leader (or a player alone) queues for `playlist` |
-| `cancel` | the leader leaves the queue. After a game was found, any member's cancel is a dodge |
+| `cancel` | the leader leaves the queue (also after players were grouped, as long as this machine wasn't shown `found`: the others go back in at the front). After this machine was shown `found`, any member's cancel is a dodge |
 | `joined` | the client is in the server's game (`match`: its ID) |
-| `failed` | the client could not reach the server (`match`): the match is called off and its players go back in the queue, at the front |
+| `failed` | the client could not reach the server (`match`), after it was shown `found`: kept with that player, and the match is called off and its players go back in the queue, at the front. A network may limit how often one player's `failed` calls a match off (Chupathingy's: twice an hour; past that it is only kept) |
 
-`players` is how many players play on that machine (split screen, 1 to 4);
-the client sends it with each request.
+`players` is how many players play on that machine (split screen, 1 to 4),
+never the party's size: the network counts a party from its members. The
+client sends it with each request.
+
+A **dodge** is a cancel after the network showed that machine the game
+found (`found` in an answer to it), and before the game is played. It is
+kept with that player alone; their party goes idle and the others go back
+in the queue at the front. A cancel before that is no dodge.
+
+The network gives a match a server only while every machine in it keeps
+asking (Chupathingy: each within 10 seconds), and calls off a grouped
+match that no server took in a while (Chupathingy: 60 seconds), its players
+back in the queue at the front with the time they had. Neither marks
+anyone. A network limits requests and searches per address as it does
+for its other requests, and keeps nothing of the address.
 
 The answer has `state`:
 
@@ -61,7 +74,10 @@ The answer has `state`:
   "join", "ticket", "expires"}`. `join` is the server's private invite
   (`halo://join/...`), `ticket` this machine's ticket as hex. The client
   joins through the invite and shows the server its ticket. `found` stays
-  while the match is played, so a dropped player can come back.
+  while the match is played, so a dropped player can come back: while the
+  match is on and the player is in it, the network makes the ticket again
+  on a poll before it runs out (Chupathingy: 40 seconds before its 120),
+  and the client shows the server the newest.
 - `no_game`: nothing was found in 10 minutes.
 
 A refusal is `{"error", "reason"}`, `reason` one of `leader`, `party_size`,
@@ -70,21 +86,37 @@ A refusal is `{"error", "reason"}`, `reason` one of `leader`, `party_size`,
 ## The server
 
 A pool server is linked to its network over Delta Control
-([control.md](../control.md)) and is on no list. Its status adds `match:
+([control.md](../control.md)) and is on no list. **The network chooses its
+pool**: its admins put a linked server in it. A server says it runs in
+matchmaking mode, but that never puts it in the pool: a network leaves
+alone a linked server in matchmaking mode that it didn't put there. Its
+status adds `match:
 {"state", "playlists", "id"?, "invite"?, "arrived"?, "refused"?,
 "result"?}`, `state` one of `idle`, `reserved`, `waiting`, `playing`,
 `done`.
 
 The network's answer adds `match: {"id", "playlist", "map", "game_type",
-"teams", "min_players", "expires", "ticket_key", "players": [{"account",
-"slot", "team", "players"}]}` for an idle server, `match_cancel` (an ID)
-to call off a match that hasn't started, and `match_done` (an ID) once it
-has the result.
+"teams", "min_players", "expires", "now", "ticket_key", "players":
+[{"account", "slot", "team", "players", "kind"}]}` for an idle server,
+`match_cancel` (an ID) to call off a match that hasn't started, and
+`match_done` (an ID) once it has the result. `now` is the network's clock
+(Unix seconds) when it answered: the server checks the tickets' times by
+it, so a server whose clock is off still takes them (and says so in its
+log). `kind` is `profile` or `guest`. Both are optional: without them, a
+server checks by its own clock and treats every slot as a guest's.
 
 - The server makes a fresh invite for each match and reports it in
   `invite`. Only the match's players are given it.
-- It lets in only machines that show a good ticket within 20 seconds, and
-  puts their players on the ticket's team.
+- It lets in only machines that show a good ticket, and puts their players
+  on the ticket's team. A machine without one is dropped: within 10 seconds
+  of joining while the match waits for its players (at once if the
+  match's players need the places it takes), within 3 seconds while the
+  game is played, and at once if it was refused before in the match. A
+  profile's slot takes only a machine whose first player is verified
+  (Delta Peer's `identity`, a bound proof) as that account.
+- Each player's numbers are kept with the slot their machine was let in
+  to, so two who quit, or one who quit and came back, are never counted
+  for another account.
 - It starts once every reserved machine is in, or after 45 seconds with at
   least `min_players`. With fewer, the match ends unplayed and its players
   go back in the queue.
@@ -112,12 +144,16 @@ Shown by the client over Delta Peer: capability 29 `match_ticket`, message
 | 64 | 64 | Ed25519 signature by the ticket key of `delta match ticket v1\n` and bytes 0 to 63 |
 
 A server takes a ticket that verifies with the match's `ticket_key`, names
-its current match and itself, has not expired, and whose slot and account
-are on the reservation with at least the machine's players. One machine
-holds a slot at a time; the same account may come back into its slot.
+its current match and itself, has not expired (by the network's clock, 30
+seconds to spare), and whose slot and account are on the reservation with
+at least the machine's players. One machine holds a slot at a time; the
+same account may come back into its slot, with the fresh ticket the
+network gave it while the match is on (a ticket lives 120 seconds; a
+player who drops longer than that comes back on a newer one).
 
 A ticket is a bearer token for one place in one match. It says nothing
-about a name: verified names come from Delta Peer's `identity`.
+about a name: verified names come from Delta Peer's `identity`, which is
+why a profile's slot also needs the machine verified as its account.
 
 ## The result
 
@@ -129,10 +165,14 @@ The server keeps the result in its status until `match_done`:
               "kills": 12, "deaths": 7, "quit": false}]}
 ```
 
-A player who never came is listed with `"arrived": false`. `completed:
-false` comes with a `reason` (`no_players`). Networks keep results with
-the players' accounts or guest IDs, the playlist, the teams, scores, and
-quit and dodge flags, so skill ratings can be worked out later. Nothing in
+A player who never came is listed with `"arrived": false`, and with
+`"no_show": true` only when the server waited the whole 45 seconds for
+them; that is the only way a player is a no-show. A match called off
+because a server went away or a player couldn't reach it marks nobody.
+`completed: false` comes with a `reason` (`no_players`). Networks keep
+results with the players' accounts or guest IDs, the playlist, the teams,
+scores, and quit, dodge, no-show and couldn't-reach flags, so skill
+ratings can be worked out later. Nothing in
 this proposal rates or ranks players yet.
 
 ## Privacy
