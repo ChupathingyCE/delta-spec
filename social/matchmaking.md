@@ -110,14 +110,18 @@ server checks by its own clock and treats every slot as a guest's.
 - It lets in only machines that show a good ticket, and puts their players
   on the ticket's team. A good ticket is always looked at first. A machine
   without one is dropped: within 10 seconds of joining while the match
-  waits for its players, within 3 seconds while the game is played, and at
-  once when the game is full and machines without a ticket would push out
-  a reserved player. One dropped before in the match for showing no ticket
-  gets 2 seconds when it comes back; nothing else (a failed check, a taken
-  slot, a proof that never came) is held against a machine. A profile's
-  slot takes only a machine whose first player is verified (Delta Peer's
-  `identity`, a bound proof) as that account; the server waits well past
-  Delta Peer's proof gap for it (Chupathingy: 30 seconds).
+  waits for its players, within 3 seconds while the game is played or
+  while it is full with reserved places still open (a match player may be
+  waiting for that room), and at once when the game is full and machines
+  without a ticket would push out a reserved player. One dropped before in
+  the match for showing no ticket gets 2 seconds when it comes back. A
+  profile's slot takes only a machine whose first player is verified
+  (Delta Peer's `identity`, a bound proof) as that account; the server
+  waits well past Delta Peer's proof gap for it (Chupathingy: 30 seconds,
+  12 for a machine dropped before in the match for no proof), and drops a
+  machine still waiting for its proof once another machine takes the
+  slot. Only a missing ticket or a missing proof is held against a
+  machine; a failed check or a taken slot is not.
 - Each player's numbers are kept with the slot their machine was let in
   to, so two who quit, or one who quit and came back, are never counted
   for another account.
@@ -171,7 +175,9 @@ The server keeps the result in its status until `match_done`:
 
 A player who never came is listed with `"arrived": false`, and with
 `"no_show": true` only when the server waited the whole 45 seconds for
-them; that is the only way a player is a no-show. A match called off
+them, and never when its game was full with reserved places open during
+that wait (the player may have found no room); that is the only way a
+player is a no-show. A match called off
 because a server went away marks nobody; one called off because a player
 couldn't reach it marks only that player's `failed` (no dodge or no-show
 for anyone).
