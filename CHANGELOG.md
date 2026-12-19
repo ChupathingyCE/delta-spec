@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- HELLO's local players: after the modes, a byte with the players the
+  machine may play with (1 to 4: its first and each other controller that
+  could join it by split screen), then 3 reserved bytes. A host waits for a
+  late joiner's other players only when it says it has some; a HELLO
+  without the field (0) is waited for as before. Older hosts read the
+  fields they know ([peer.md](peer.md#late-joiners-other-players), the
+  reference code and golden.h). Built in Chupathingy, not released yet.
 - Proposal: matchmaking ([social/matchmaking.md](social/matchmaking.md)):
   playlists, the client's `/v1/match`, pool servers reserved over Delta
   Control, and capability 29 `match_ticket` with message 43 MATCH_TICKET
