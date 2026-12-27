@@ -7,6 +7,8 @@ The spec belongs to everyone who builds on it. Anyone may propose a change.
 1. **Open an issue first.** Say what you want to change and why, and which
    implementation needs it. Small fixes (typos, broken links, wording that
    doesn't change meaning) can skip this and go straight to a pull request.
+   To talk an idea over first, use #open-network-spec on the Chupathingy
+   Discord.
 2. **Send a pull request** that changes the spec pages. Keep it to one
    change. Add a line to [CHANGELOG.md](CHANGELOG.md).
 3. **Wire changes need two implementations.** A change to anything on the

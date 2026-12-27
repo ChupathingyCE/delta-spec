@@ -4,7 +4,8 @@ Delta is the online side of Halo 1, Halo 2 and Halo 3: the server list,
 friends and parties, matchmaking, profiles and stats. It is an open spec,
 these pages, with a [reference server](https://github.com/ChupathingyCE/delta-server)
 anyone can run. Open an issue for anything that should be in, out or
-different.
+different, or ask in #open-network-spec on the Chupathingy Discord
+(#run-a-network if you run a network or build a client).
 
 ## What's new
 

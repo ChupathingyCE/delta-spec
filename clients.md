@@ -54,7 +54,8 @@ they approve every device themselves, and they can revoke it.
 
 A new app is **pending**: its devices can sign in only to your own profile,
 so you can test it. Once an admin approves it, anyone can sign in with it.
-Ask on our Discord if it's been waiting a while.
+Ask in #run-a-network on the Chupathingy Discord if it's been waiting a
+while.
 
 A pending app keeps its name only from your own other apps. Two people can
 register the same name; the first one we approve keeps it, and we rename or
