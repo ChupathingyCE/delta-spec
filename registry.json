@@ -1637,7 +1637,7 @@
       { "value": 4, "key": "stubbs", "meaning": "Stubbs the Zombie" },
       { "value": 5, "key": "shadowrun", "meaning": "the Shadowrun prototype" },
       { "value": 6, "key": "halo3odst", "meaning": "Halo 3: ODST: hidden and offline for now (never listed or reported)" },
-      { "value": 7, "key": "reach", "meaning": "Halo: Reach: reserved, hidden" }
+      { "value": 7, "key": "reserved7", "meaning": "Reserved" }
     ]
   },
   "title_results": [

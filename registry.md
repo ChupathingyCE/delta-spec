@@ -533,7 +533,7 @@ title is Halo 1's. Numbers are never reused.
 | 4 | `stubbs` | Stubbs the Zombie |
 | 5 | `shadowrun` | the Shadowrun prototype |
 | 6 | `halo3odst` | Halo 3: ODST: hidden and offline for now (never listed or reported) |
-| 7 | `reach` | Halo: Reach: reserved, hidden |
+| 7 | `reserved7` | Reserved |
 
 No Delta Peer message or capability bit is added for titles. The title
 rides in the site's request fields (`title` on presence, invites, a party's
