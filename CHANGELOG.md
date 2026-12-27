@@ -60,7 +60,7 @@
   manifest with its own signing prefix, limits, falling back to the last
   verified set).
 - Titles: which game a copy plays (1 Halo 1, 2 Halo 2, 3 Halo 3, then
-  Stubbs, the Shadowrun prototype, ODST and Reach, the last two hidden).
+  Stubbs, the Shadowrun prototype and ODST, hidden for now; 7 is reserved).
   One Delta profile plays every title, and each title keeps its own lists,
   games and stats; a record that says none is Halo 1's. A Halo 2 or Halo 3
   host says its title in LAN advertisement byte 16 and listing stamp byte
