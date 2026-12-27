@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Federation is a draft now, with each piece's status
+  ([federation.md](federation.md)). New: node certificates (CNOD, the
+  network's roots vouching for a node key, an issuer key and the network's
+  mark) at `/.well-known/open-network/node.json`, signed requests between
+  nodes, remote players kept under local IDs, and qualified IDs for
+  everything that crosses nodes. Planned: what crosses and what stays
+  home, network marks and tabs in games, mixed-network games keyed on
+  qualified IDs, the steps for networks that don't moderate (watch, limit,
+  quarantine, defederate), opt-in blocklists, 30 days of probation, node
+  revocation, and donated matchmaking servers.
 - Profiles ([link.md](link.md#profiles)): one Delta profile for every
   title; on Chupathingy's network a profile is a site account, with a
   confirmed email and two-step sign-in from 2026-12-30; each title's look is

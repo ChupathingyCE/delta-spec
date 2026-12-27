@@ -1660,6 +1660,18 @@
         "page": "link.md"
       },
       {
+        "label": "delta node cert v1\n",
+        "kind": "signature",
+        "used_for": "a node certificate (CNOD), draft",
+        "page": "federation.md"
+      },
+      {
+        "label": "delta node request v1\n",
+        "kind": "signature",
+        "used_for": "a request between nodes, draft",
+        "page": "federation.md"
+      },
+      {
         "label": "chupathingy nameplate v1\n",
         "kind": "signature",
         "used_for": "a nameplate grant (CPLT)",

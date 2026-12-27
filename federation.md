@@ -1,12 +1,27 @@
-# Federation (proposal)
+# Federation
 
-**Status: proposal.** Nothing on this page is built yet. It describes how
-any project can run its own network on the open network spec (the formats
-on these pages), with its own accounts and servers, and still play and
-verify names with every other network. Delta is the name of the shared
-spec. Chupathingy is one implementation of it, and the network its site
-runs is one network among others. Comments are welcome on the issue
-tracker.
+**Status: draft.** The name check (roots.json, the signed list of networks,
+the offline check) and the node-to-node core (node certificates, signed
+requests, remote players under local IDs) are built and tested in
+[delta-server](https://github.com/ChupathingyCE/delta-server) and on a pair
+of test networks under two domains. No network federates with another in
+play yet. Parts marked **Planned** are designed, not built. Comments are
+welcome on the issue tracker.
+
+Delta is the name of the shared spec. Chupathingy is one implementation of
+it, and the network its site runs is one network among others.
+
+| Piece | Status |
+| --- | --- |
+| `handle:domain` names, roots.json, the signed list of networks, the offline check | built (delta-server), not served by a live network yet |
+| Node certificates (CNOD), `node.json`, signed node requests | built and tested between two test networks |
+| Remote players under local IDs | built and tested |
+| Qualified IDs for clans, servers, games, files, bans, reports | designed; the rule applies to new data now |
+| Network marks in games, network tabs in lists, mixed-network games | Planned |
+| Friends, presence, invites, parties and messages between networks | Planned |
+| Reputation, graduated steps, shared blocklists, probation | Planned |
+| Node revocation list | Planned |
+| Donated matchmaking servers | Planned |
 
 ## The idea
 
@@ -15,7 +30,7 @@ certificates that prove a player's name ([link.md](link.md#device-identity)). Th
 it means every port, fork or community that wants verified names, friends or
 profiles has to rely on one project's servers.
 
-Federation removes that. Like email or Matrix, each community can run its own
+Federation removes that. Like email, each community can run its own
 network, and the networks work together:
 
 - **Your network, your accounts.** A project runs its own site, its own
@@ -51,10 +66,12 @@ someone:example.org
 - Typed in (to find or add a player), a name is read in any capitals, and
   a handle alone means the reader's own network.
 - **What shows.** A game shows its own network's players as today, by
-  name alone, and every other network's verified players as `Name:domain`
-  (the handle in its owner's capitals, the domain in lowercase), so a
-  familiar name never hides where it came from. A game's own network is
-  the one its copy signs in to.
+  name alone, and every other network's verified players with that
+  network's mark beside the name ([Network marks](#network-marks)); their
+  card and Add Friend show the full `Name:domain` (the handle in the
+  player's own capitals, the domain in lowercase), so a familiar name never
+  hides where it came from. A game's own network is the one its copy signs
+  in to.
 - Certificates issued before federation read as `chupathingy.org`, the
   network whose root keys signed them. No certificate changes.
 
@@ -138,7 +155,7 @@ client draws only its home network's marks as its own and ignores another
 network's (or shows them labeled with that network), so one network's
 `developer` never reads as another's.
 
-What works across networks from the start:
+What works across networks once a game reads the list:
 
 - Joining any game, with names checked as above.
 - Seeing which network a player belongs to.
@@ -169,17 +186,188 @@ A port or fork that wants its own accounts and verified names:
 Today, before federation exists, a port can register an app and sign its
 players in with Chupathingy's network ([clients.md](clients.md)).
 
+## Nodes
+
+A **network** is a domain. It owns its root keys (in its roots.json and the
+signed list of networks). A **node** runs a network's services, and the
+network's roots vouch for it with a node certificate. Players live on their
+home node; other nodes keep them under local IDs of their own. Nodes call
+each other with signed requests. Games check everything offline against
+the list of networks, so play never waits on a call between networks.
+
+Federation is closed by default: a node talks only to networks on the list,
+plus local additions it chooses. Each network keeps its own root keys; the
+list admits them, each scoped to its own domain. A list's maintainers can
+also hold the roots for a community that asks them to.
+
+### Node certificates (CNOD)
+
+Format 1, 148 + D bytes, little-endian:
+
+| Offset | Size | Field |
+| --- | --- | --- |
+| 0 | 4 | magic `CNOD` |
+| 4 | 1 | format, 1 |
+| 5 | 1 | domain length D, 4 to 63 |
+| 6 | 1 | flags: 0x01 its issuer may sign device certificates |
+| 7 | 1 | the network mark's glyph ([below](#network-marks)); 0 none |
+| 8 | 4 | valid from, Unix seconds |
+| 12 | 4 | valid until, at most 120 days later |
+| 16 | 3 | the mark's color: red, green, blue |
+| 19 | 1 | reserved, 0 |
+| 20 | 32 | the node key: it signs the node's requests |
+| 52 | 32 | the issuer key: it signs the domain's device certificates |
+| 84 | D | the domain, lowercase |
+| 84 + D | 64 | Ed25519 signature by a root key of `delta node cert v1\n` + the bytes before it |
+
+- It is checked against **its own domain's** root keys alone. Roots are
+  never pooled, so one network's keys can't vouch for another network's
+  node.
+- The node key and the issuer key must differ, and neither may be of small
+  order. It must be inside its dates (with the device certificates' few
+  minutes of grace) and last no more than 120 days.
+- A domain for a node is 4 to 63 characters of lowercase labels (letters,
+  digits, hyphens), two labels or more, the last not all digits, so a full
+  name fits in 84 bytes. An unknown format is refused, unknown flags are
+  ignored, an unknown glyph is refused.
+- A node publishes it at `https://<domain>/.well-known/open-network/node.json`,
+  beside roots.json: `{"domain", "cert" (hex), "services"?}`, where
+  `services` is the base address of the node's services list. A network
+  that runs its node on another host points there from this file.
+
+### Signed requests
+
+Every request from one node to another carries:
+
+```
+Delta-Node: <the sender's domain>
+Delta-Date: <Unix seconds>
+Delta-Nonce: <32 lowercase hex digits, used once>
+Delta-Signature: <128 lowercase hex digits>
+```
+
+The signature is the sender's node key over `delta node request v1\n`
+followed by these, one per line with no line feed after the last: the
+method in capitals, the receiving domain, the path and query, the date,
+the nonce, and the body's SHA-256 in lowercase hex.
+
+The receiver checks that the sender's domain is on its list and that its
+node certificate is good, that the request was signed for the receiver
+itself (so it can't be passed on to a third node), that the date is within
+300 seconds of its own clock, and that it hasn't seen the nonce from that
+sender in that time. Only then does it believe the sender's domain, and
+only from the certificate, never from the body. It fetches an unknown
+sender's certificate at most once a minute, and only for listed domains.
+
+### Remote players and qualified IDs
+
+- A node keeps each remote player (their domain and their own ID) under a
+  random local ID of its own making. Every store keyed on a player ID
+  (friends, blocks, bans, reports, matchmaking records) takes them
+  unchanged, and no remote node can pick an ID that lands on a local
+  player.
+- Anything else that crosses nodes is qualified the same way:
+  `<id>:<domain>` for a clan, a server, a game, a file, a ban or a report,
+  the domain being where it was made. Parse at the **first** colon: a
+  local name or ID never has one, so a bare one is the home network's.
+- Data from before federation needs no change: no domain means home.
+
+### What crosses, what stays
+
+| | Between nodes | Stays home |
+| --- | --- | --- |
+| Identity | names and certificates (offline); a profile card when asked | accounts, email, two-step, devices, sessions |
+| Friends | requests and accepts, each side keeping its own row | blocks (a request to someone who blocks you is kept silently); declines are silent |
+| Presence | asked by a friend's node, for that one viewer; the player's node decides each time | everything else |
+| Invites, parties | events to the friend's node; a party belongs to its leader's node | |
+| Messages | text between friends, filtered on both sides | reports of messages |
+| Stats | a mixed game's lines go to each player's home network, signed | records, ranks and leaderboards: each network its own |
+| Bans | nothing, unless a node subscribes to another's signed list | bans, appeals, the audit |
+
+A stranger, an offline friend, someone who appears offline and a name that
+isn't anyone's all get the same answer. A lookup never creates a remote
+record. No address ever crosses nodes. **Planned:** everything in this
+table but names and certificates.
+
+## In games (Planned)
+
+### Network marks
+
+- Your own network's players show exactly as today. A player from another
+  network shows with that network's **mark**: one glyph cell beside the
+  name (scoreboard, lobby, killfeed, chat, over-head names, carnage
+  report), never characters of the name, so it fits every title's name
+  limit. Their card and Add Friend show the full `handle:domain`.
+- The mark comes from the network's node certificate: a glyph from a fixed
+  set and a color. The glyphs, by number: 0 none, 1 delta, 2 circle,
+  3 square, 4 diamond, 5 triangle, 6 star, 7 hex. Glyph 1, the Delta mark,
+  belongs to `chupathingy.org` and its subdomains whoever signs. A list
+  refuses a glyph and color too close to a listed network's.
+- A network that isn't on the list gets the plain unverified mark.
+
+### Lists and mixed games
+
+- A game list may read several networks' lists, one tab each plus ALL,
+  with the mark on every row. Matchmaking stays per network unless two
+  networks agree to share pools.
+- A mixed game is one game. Inside it a player is their qualified ID, never
+  their display name: kills, scores, reports, mutes, bans and stats key on
+  it, so two players called Church from two networks are two players.
+- A Halo 1 game proves a joiner's network with the proof it already gets
+  (the device certificate's issuer chains to a listed network's roots). A
+  capability to carry the node certificate in ID_PROOF and ID_CARD, so
+  every client can draw the mark from signed data, will take a number of
+  the second capability word.
+- Halo 1's Legacy wire doesn't change. Machines without Delta see plain
+  names, as today.
+
+## Networks that don't moderate (Planned)
+
+Individual bans always come first. When one network's players keep getting
+banned on a node's servers and that network doesn't act on its notices,
+the node's staff can take a step, by hand or by a rule with thresholds
+they set, logged and reversible with a reason:
+
+1. **watch**: flagged for staff only;
+2. **limit**: no matchmaking with that network's players;
+3. **quarantine**: its players only on servers that opt in;
+4. **defederate**: no friends, presence, invites, games or lists with it.
+
+- **Reputation** comes from a node's own records: bans and reports against
+  a network's players on its servers, repeat offenders, and how fast that
+  network answers abuse notices (each listed network names an abuse
+  contact). Only counts cross nodes, never addresses.
+- **Sharing** is opt-in: a node may subscribe to another's signed
+  blocklist or reputation feed, and may publish the networks it doesn't
+  federate with, with reasons.
+- **Probation.** A newly listed network has no matchmaking with others for
+  30 days, and while it has had no network-level step.
+- **Revocation.** A network that is malicious, not just lax, comes off the
+  signed list, and its node certificate goes on a revoked list, so games
+  stop trusting its names at the next list.
+- Players affected see one plain line saying why. A network can appeal.
+
+## Donated servers (Planned)
+
+People can donate matchmaking servers to a network: opt-in, approved by
+that network's staff, moderated by it, with results the donor can't fake.
+A donated server belongs to one network, and its certificate and the
+settings pushed to it are signed by that network's keys. Donors get credit
+(an opt-in name on the network's roster of servers, a badge tier), never
+in-game perks. A network can publish the roster of all its matchmaking
+servers and who runs them.
+
 ## Order of work
 
-1. Client IDs and scopes for apps, so apps don't share one identity (done).
-2. Qualified names (`handle:domain`) in the game and the site, with today's
-   names read as `:chupathingy.org`. The network comes from the root key
-   that signed a certificate, so no certificate format changes
-   ([link.md](link.md#networks), proposal).
-3. The signed list of networks, roots.json, and a local setting to add or
-   remove a network ([link.md](link.md#networks), proposal).
-4. A reference issuer that any network can run: delta-server, published
-   for review; nobody should run it on the internet before its security
-   review.
-5. Later: other networks' revocation lists, roles and bans by domain, then
-   friends, invites and parties between networks.
+1. Client IDs and scopes for apps (done).
+2. Names, roots.json, the signed list of networks, the offline check
+   (built in delta-server).
+3. Node certificates, signed requests, remote players under local IDs
+   (built; tested between two test networks).
+4. Qualified IDs in every new service's data, the network in Halo 2 and
+   Halo 3's join record and in title results.
+5. Network marks and tabs in every title; the list carrying each network's
+   mark and abuse contact.
+6. Friends, presence, invites, parties and messages between networks.
+7. Reputation, the graduated steps, shared blocklists, node revocation.
+8. Donated servers, and a guide for running your own node.
