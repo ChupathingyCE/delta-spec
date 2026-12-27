@@ -1549,6 +1549,16 @@
       "value": 16777216,
       "name": "developer",
       "meaning": "a developer of the issuing network's project"
+    },
+    {
+      "value": 33554432,
+      "name": "tester",
+      "meaning": "a tester of the issuing network's project"
+    },
+    {
+      "value": 67108864,
+      "name": "lead",
+      "meaning": "the issuing network's project lead"
     }
   ],
   "report_reasons": [
@@ -1647,6 +1657,18 @@
         "label": "chupathingy device cert v1\n",
         "kind": "signature",
         "used_for": "a device certificate (CDEV)",
+        "page": "link.md"
+      },
+      {
+        "label": "chupathingy nameplate v1\n",
+        "kind": "signature",
+        "used_for": "a nameplate grant (CPLT)",
+        "page": "link.md"
+      },
+      {
+        "label": "chupathingy grant v1\n",
+        "kind": "signature",
+        "used_for": "a grant record (CGRT), draft",
         "page": "link.md"
       },
       {

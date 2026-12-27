@@ -203,7 +203,7 @@ older server never shows `status.match`, so it never gets one.
   result, and the server goes idle.
 - **Tickets.** The site signs a ticket (CMTK) for each matched machine with
   its ticket key and hands it to that machine with the invite. The server
-  lets in only machines with a good one ([peer.md](peer.md#match-tickets)),
+  lets in only machines with a good one ([social/matchmaking.md](social/matchmaking.md#the-ticket)),
   within 10 seconds of joining (3 while the game is played, 5 while it is
   full with reserved places open; 2 for a machine dropped before in the
   match for no ticket or no proof; none when the game is full and

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Profiles ([link.md](link.md#profiles)): one Delta profile for every
+  title; on Chupathingy's network a profile is a site account, with a
+  confirmed email and two-step sign-in from 2026-12-30; each title's look is
+  kept on the profile (`POST /v1/game/appearance`). Account marks 0x02000000
+  `tester` and 0x04000000 `lead` join `developer`. Nameplates (CPLT, the
+  lobby bar behind a Halo 2 or Halo 3 player's name) ride with the
+  certificate and show only from a bound proof. Grants (CGRT: a title's
+  unlocks and the account's roles, such as the free Pro role) are a draft:
+  the site signs them, no game reads them yet. A copy signs in to one
+  account; one account per Halo profile is planned
+  ([link.md](link.md#nameplates), [registry.md](registry.md#device-certificates)).
 - Matchmaking is in use: Chupathingy's network runs it for Halo 1, Halo 2
   and Halo 3, a pool of servers per title
   ([social/matchmaking.md](social/matchmaking.md)). Playlists say their
