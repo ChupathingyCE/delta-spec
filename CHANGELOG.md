@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Federation: friend requests and accepts, friends-only presence (a
+  stranger and an unknown name get the same answer as offline) and bans
+  kept per network have been tested over HTTPS between two test networks
+  on separate domains, and a forged node request is refused
+  ([federation.md](federation.md)).
 Since 2026-12-09 the spec has followed Delta from Halo 1 to every title.
 Matchmaking went live and is written down as it runs. Halo 2 and Halo 3
 got title numbers, their own lists, playlists and full results, and their

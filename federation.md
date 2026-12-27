@@ -3,9 +3,10 @@
 **Status: draft.** The name check (roots.json, the signed list of networks,
 the offline check) and the node-to-node core (node certificates, signed
 requests, remote players under local IDs) are built and tested in
-[delta-server](https://github.com/ChupathingyCE/delta-server) and on a pair
-of test networks under two domains. No network federates with another in
-play yet. Parts marked **Planned** are designed, not built. Comments are
+[delta-server](https://github.com/ChupathingyCE/delta-server), and friends,
+presence and bans have been tested over HTTPS between two test networks on
+separate domains, each with its own roots and node certificate. No game
+plays across networks yet. Parts marked **Planned** are designed, not built. Comments are
 welcome on the issue tracker.
 
 Delta is the name of the shared spec. Chupathingy is one implementation of
@@ -14,11 +15,13 @@ it, and the network its site runs is one network among others.
 | Piece | Status |
 | --- | --- |
 | `handle:domain` names, roots.json, the signed list of networks, the offline check | built (delta-server), not served by a live network yet |
-| Node certificates (CNOD), `node.json`, signed node requests | built and tested between two test networks |
+| Node certificates (CNOD), `node.json`, signed node requests | built; tested between two test networks |
 | Remote players under local IDs | built and tested |
 | Qualified IDs for clans, servers, games, files, bans, reports | designed; the rule applies to new data now |
 | Network marks in games, network tabs in lists, mixed-network games | Planned |
-| Friends, presence, invites, parties and messages between networks | Planned |
+| Friend requests and accepts, friends-only presence, bans kept per network | tested between two test networks |
+| Invites, parties and messages between networks | Planned |
+| Games reading qualified names; cross-network lists, matchmaking and play | Planned |
 | Reputation, graduated steps, shared blocklists, probation | Planned |
 | Node revocation list | Planned |
 | Donated matchmaking servers | Planned |
@@ -286,8 +289,9 @@ sender's certificate at most once a minute, and only for listed domains.
 
 A stranger, an offline friend, someone who appears offline and a name that
 isn't anyone's all get the same answer. A lookup never creates a remote
-record. No address ever crosses nodes. **Planned:** everything in this
-table but names and certificates.
+record. No address ever crosses nodes. Tested between two test
+networks: names and certificates, friends, presence and bans staying
+home. **Planned:** invites, parties, messages and stats across networks.
 
 ## In games (Planned)
 
@@ -362,12 +366,14 @@ servers and who runs them.
 1. Client IDs and scopes for apps (done).
 2. Names, roots.json, the signed list of networks, the offline check
    (built in delta-server).
-3. Node certificates, signed requests, remote players under local IDs
-   (built; tested between two test networks).
+3. Node certificates, signed requests, remote players under local IDs,
+   friends and presence between networks (built; tested between two test
+   networks).
 4. Qualified IDs in every new service's data, the network in Halo 2 and
    Halo 3's join record and in title results.
 5. Network marks and tabs in every title; the list carrying each network's
    mark and abuse contact.
-6. Friends, presence, invites, parties and messages between networks.
+6. Invites, parties and messages between networks; games reading
+   qualified names.
 7. Reputation, the graduated steps, shared blocklists, node revocation.
 8. Donated servers, and a guide for running your own node.

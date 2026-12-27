@@ -20,8 +20,9 @@ different.
   ([link.md](link.md#profiles)).
 - **Legacy compatibility** with OpenCE's network versions 44, 45 and 46
   ([versioning.md](versioning.md#legacy-compatibility)).
-- **Federation** has node certificates and signed requests between nodes;
-  marks in games and social between networks are planned
+- **Federation** has node certificates and signed requests between nodes,
+  and friends and presence tested between two networks; playing across
+  networks and marks in games are planned
   ([federation.md](federation.md)).
 
 Everything by date: [CHANGELOG.md](CHANGELOG.md). What's next:
