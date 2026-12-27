@@ -172,7 +172,7 @@ Each platform has a policy row, the defaults its key starts from:
 | Steam Deck | 128 | 128 | 128 | 14 (16 GB) | yes |
 | Android | 128 | 128 | 128 | 11 (2 GB) | yes |
 | unknown | 128 | 128 | 128 | 0 | yes |
-| Xbox | 16 | 32 (16 on a stock build) | 128 | 6 (64 MB) | no |
+| Xbox | 16 (8 online) | 32 (16 on a stock build) | 128 | 6 (64 MB) | yes (4 players) |
 | Xbox 360, Wii U | 32 | 32 | 128 | 9, 10 (placeholders) | yes |
 | Switch | 16 | 16 | 128 | 12 (placeholder) | yes |
 | PSP, Vita | 16 | 16 | 128 | 6, 9 (placeholders) | no |
@@ -183,7 +183,7 @@ Each platform has a policy row, the defaults its key starts from:
 | Legacy PC (DOS, Windows 9x) | 16 | 16 | 128 | 7 (placeholder) | no |
 | Steam Link | 0 (doesn't host yet) | 16 | 128 | 8 | no |
 | iOS, Apple TV | 128 | 128 | 128 | 11 (2 GB) | yes |
-| Dreamcast | 0 (never hosts) | 8 | 16 | 4 (16 MB) | no |
+| Dreamcast | 0 (never hosts) | 8 | 16 | 4 (placeholder) | no |
 
 A host protects the weakest machine of its game. It takes no more players
 than the smallest of its own hosting limit and every Delta machine's join
@@ -196,7 +196,10 @@ host takes no more until the game is back under the limit. A weaker
 machine's own build should not join a game already above its limit.
 
 A host offers no network co-op while a machine of a platform without co-op
-is in its game, nor on such a platform itself.
+is in its game, nor on such a platform itself. The Xbox plays co-op games of
+up to 4 players: its own build hosts no more and leaves a co-op game that
+grows past 4. The policy row has no co-op player limit, so a desktop host
+doesn't hold its co-op game to 4 for an Xbox in it.
 
 Without Delta (a machine that never said HELLO) none of this applies: plain
 legacy behavior.
@@ -275,9 +278,9 @@ a later version may append):
 | 31 | ID_PROOF | client to host | version (1), local player (1, 0 to 3), certificate length (1: 0 withdraws the local player and nothing follows; else 148 to 168), name length (1, at most 20), flags (1: 0x01 bound), reserved (3), time (4, Unix seconds), signature (64), issuer certificate (CISS, 112), device certificate (CDEV, the length's bytes), name (the handle in the player's capitals: `A-Z a-z 0-9 _ -`) |
 | 32 | ID_CARD | host to client | version (1), machine index (1), local player (1, 0 to 3), certificate length (1: 0 withdraws the card and nothing follows; else 148 to 168), name length (1, at most 20), reserved (3), flags (1, the proof's), reserved (3), time (4, the proof's), nonce (32: the one the host challenged that machine's session with), signature (64), CISS (112), CDEV, name. At most 412 bytes |
 | 33 | PARTY_TAG | client to host | the party's tag (8; zeros: in no party); a longer payload is read as far as this build knows. Sent once both agreed to `party_teams`, at once when it changes, and every 5 seconds while in a party |
-| 34 | VOICE_UP | client to host | sequence (2, the speaker's own count), length (1, 0 to 255: the Opus frame's bytes; 0 none), channel (1: 0 none, 1 team, 2 proximity, 3 everyone, 4 party; none with no frame), hears (1: 0x01 team, 0x02 proximity, 0x04 everyone, 0x08 party: the channels this machine plays; 0 none), reserved (3), then the frame (length bytes); with no frame, a party's tag (8) may follow (none: all 0 or left out). The length must be the bytes that came, exactly |
+| 34 | VOICE_UP | client to host | sequence (2, the speaker's own count), length (1, 0 to 255: the Opus frame's bytes; 0 none), channel (1: 0 none, 1 team, 2 proximity, 3 everyone, 4 party, 5 game; none with no frame), hears (1: 0x01 team, 0x02 proximity, 0x04 everyone, 0x08 party, 0x20 game: the channels this machine plays; 0 none), reserved (3), then the frame (length bytes); with no frame, a party's tag (8) may follow (none: all 0 or left out). The length must be the bytes that came, exactly |
 | 35 | VOICE_DOWN | host to client | sequence (2, the speaker's), speaker's machine (1), speaker's player (1, the game's player list index; 255 none), route (1: 1 global, played as said; 2 proximity, played from where the speaker's player is), channel (1, as VOICE_UP's), length (1, 1 to 255), reserved (1), then the frame. The length must be the bytes that came, exactly |
-| 36 | VOICE_CONFIG | host to client | version (1; 1 now, 0 refused), channels (1: 0x01 team, 0x02 proximity, 0x04 everyone, 0x08 party, the channels the host relays; 0x10 lobby, everyone hears everyone outside a game), flags (1: 0x01 this machine is muted), quality (1, 8 to 64 kbps), proximity (2, tenths of a world unit, 50 to 1000), reserved (2), a timed mute's seconds left (4; 0 none, or until the game ends); values past their ranges refused |
+| 36 | VOICE_CONFIG | host to client | version (1; 1 now, 0 refused), channels (1: 0x01 team, 0x02 proximity, 0x04 everyone, 0x08 party, 0x20 game, the channels the host relays; 0x10 lobby, everyone hears everyone outside a game), flags (1: 0x01 this machine is muted), quality (1, 8 to 64 kbps), proximity (2, tenths of a world unit, 50 to 1000), reserved (2), a timed mute's seconds left (4; 0 none, or until the game ends); values past their ranges refused |
 | 37 | REPORT | client to host | sequence (4, above the session's last), target's machine (1), target's player (1, the absolute index of the player's datum in the host's player data, as the game's player datum index has it), reason (1: 1 cheating, 2 abuse in chat or voice, 3 griefing or betraying, 4 an offensive name, 5 something else), flags (1: 0x01 the reporter would attach a clip), reserved (16: zeros; a host ignores them) |
 | 38 | REPORT_RESULT | host to client | sequence (4, the REPORT's), result (1: 0 taken, 1 too soon, 2 no such player, 3 not taken here, 4 already reported), flags (1: 0x01 send the clip: the server is linked to the site), reserved (2), clip token (16, the host's: zeros without 0x01). A host before the token sent the first 8 bytes alone, and its 0x01 is read as no clip |
 | 39 | HOST_NUMBER | host to client, if both agreed to `mcc_maps` | version (1; 1 now, 0 refused, a later one read as far as this build knows it), reserved (1), the network version the host's game is played at (2, little-endian; 0 refused), reserved (4). Sent at once when it changes, every second for the 20 seconds after, then every 5 seconds. When a host's lobby moves to an MCC map (its game at the MCC number, 44 from `chupa-44a`) or back, a client with `mcc_maps` plays the host's next settings record and messages at the new number without leaving (a record of another size from such a host is passed over, not fatal); the host sends its record again every 2 seconds for 20 seconds. A client that still has the map before never starts the game: the pregame load timeout drops it. Any other machine that joined at the old number is dropped with a notice |
@@ -616,6 +619,10 @@ can't play it. All 26 reserved bytes then belong to Content Evolved
 - **Another reader reads none of its own meanings from them**: no MCC flag
   or version, no game kind, no Delta tag, no old layout. It shows the game
   as one it can't play.
+- **Chupathingy's clients** refuse it before joining and say what it plays
+  ("Content Evolved's Firefight isn't playable here yet."), and play
+  Content Evolved's plain games
+  ([versioning.md](versioning.md#other-projects-hosts)).
 - **A reader that doesn't know the range** sees a network version it
   doesn't play, which comes to the same thing. Bit 15 is set, as in a GOAT
   H1 host's closed number ([registry.md](registry.md#network-versions)):
@@ -641,7 +648,9 @@ legacy protocol's, otherwise as it is) in its machine name: of the name's 32
 the name's end is 0. A longer name goes unmarked. Only a Delta host is sent
 it. The host clears the mark, and for a marked machine waits up to 4 seconds
 for its HELLO before deciding which game settings record it gets
-([versioning.md](versioning.md#the-legacy-number)). A host without Delta
+([versioning.md](versioning.md#the-legacy-number)); an unmarked machine it
+waits for 1.5 seconds at most, and only when a build from before the mark
+could take another record. A host without Delta
 never looks, and machines without Delta never mark.
 
 
@@ -653,12 +662,13 @@ authors' `bigass`). Between our machines, Delta Peer says which file the host
 plays, with `ce_maps` agreed by both:
 
 - **The families**, each with the folder its files go
-  in beside `maps/` (the Xbox's own): 0 the Xbox's, 1 Halo PC
-  Custom Edition (`<file>@ce`, `maps_ce/`, with Custom Edition's
+  in, in `assets_halo/` beside `maps/` (the Xbox's own; on a console, the
+  folders' names before 0.9.3, `maps_ce/` and the rest): 0 the Xbox's, 1 Halo PC
+  Custom Edition (`<file>@ce`, `ce/`, with Custom Edition's
   `bitmaps.map`, `sounds.map` and `loc.map`), 2 HaloMD (`<file>@md`,
-  `maps_md/`), 3 Halo PC retail (`<file>@pc`, `maps_pc/`), 4 an Xbox map
-  pack's (`<file>@<pack>`, `maps_<pack>/`: Halo CE+'s `bloodgulch@cex` in
-  `maps_cex/`; named `<file>.<pack>` in a MAP, since a name has no `@`, and
+  `md/`), 3 Halo PC retail (`<file>@pc`, `pc/`), 4 an Xbox map
+  pack's (`<file>@<pack>`, `<pack>/`: Halo CE+ Xbox's `bloodgulch@cex` in
+  `cex/`; named `<file>.<pack>` in a MAP, since a name has no `@`, and
   hashed as a Halo PC map is). A family number a build does not know is
   carried as it is, and its client checks nothing.
 - **Names on the legacy wire** stay OpenCE's: a host names a Custom Edition
@@ -845,7 +855,7 @@ of Delta's goes into the game protocol.
     off; at most 63 characters of printable ASCII without `|`, one line of
     their chat. A Delta machine never gets it, nor does any machine while
     the host has no Delta (nobody can be told apart). `port/linux/game/
-    opence_welcome.c` decides it, tested in `opence_welcome_test.c`.
+    opence_welcome.c` decides it.
   - **A Chupathingy client** whose host has no Delta chat (an OpenCE host)
     follows that host's `chat_config`: it says its lines as `chat_up` once
     the host allows chat, and shows each `chat_down` as a line of the
@@ -854,8 +864,13 @@ of Delta's goes into the game protocol.
     filter and their mutes. It takes nothing but the host's stream. Such a
     host's console notices (the game's notice message, which an OpenCE
     server uses for its server messages and its message of the day) show
-    in the chat too, as a system line, blank ones and repeats within 15
-    seconds left out; a host with Delta chat keeps them on the console. A host
+    in the chat too, as a system line, blank ones left out. Any host's do,
+    one with Delta chat too (a server built on Chupathingy's may send its welcome
+    and its announcements as notices), and the console keeps its copy. A
+    server line that comes again within 2 seconds of its last coming, as a
+    notice or over Delta, is left out, so a host that sends a line both
+    ways, or the same notice every second, shows it once; a line the host
+    repeats further apart (a reminder) shows each time. A host
     with Delta chat is never bridged: its lines come over Delta alone.
   - A message of the wrong size is dropped and the log says so once (the
     machine's index, never its address); nothing about chat ever ends a
@@ -877,8 +892,8 @@ as before. Machines without Delta are never waited for.
 ## Game modes
 
 The game modes layer ([modes.md](https://github.com/ChupathingyCE/chupathingyce/blob/main/docs/modes.md)) plays OpenCE's game types by
-their version 35 rules: SWAT and Hardcore in this build, Gun Game and
-Infection to come. Nothing of a mode travels over Delta Peer: every rule
+their version 35 rules: SWAT, Hardcore, Gun Game and Infection in this
+build. Nothing of a mode travels over Delta Peer: every rule
 comes from the gametype's 16 further option bytes in the game settings
 record, which machines without Delta carry too, and from the engine's own state.
 Delta carries only who can play:
@@ -1015,7 +1030,8 @@ game, over `host_rules` (bit 19):
   player who joins a game in progress doesn't spawn until the next game
   starts. They watch through the follow camera (LB and RB switch who),
   whatever their own `display.follow_camera` says, with "Waiting for the
-  next game" under it. The host holds their spawn, so an OpenCE player who
+  next game" under it. In a team game they watch only their own team, even
+  when none of it is alive. The host holds their spawn, so an OpenCE player who
   joins late waits too and sees Halo's own death view, with a line in
   their chat saying why. Nobody else's game changes. A joiner spawns at
   once when no one else is playing, the wait ends with the game, and it
@@ -1029,16 +1045,21 @@ game, over `host_rules` (bit 19):
   players, or a player's host's players of other machines). The host's Delta
   List announcement says `locked=1`, which the site keeps as
   `joins_locked` (games.txt's field 25), and the game list shows it.
-- **Shots turned around in mid-air** (0x10, off by default). A player's
-  aim is held within their body's aiming bounds, and a body turned away in
-  mid-air doesn't turn back until it lands, so on the Xbox a shot fired
-  after turning around in a jump leaves at an angle (the "180 glitch").
-  With the rule a player on foot shoots where they aim, from no further
-  back than their eye; it lifts the holding on the ground too. Each machine
-  fires its own players' shots by its own build, so only players whose
-  machine knows 0x10 get the fix; a machine that knows it draws other
-  players' turned shots by it as well, which is only what is drawn (hits
-  follow each shooter's own machine).
+- **Shots turned around in mid-air** (0x10, off by default: a player's
+  host's `network.air_turn_aim`, a dedicated server's `air_turn_aim`). A
+  player's aim is held within their body's aiming bounds, and a body turned
+  away in mid-air doesn't turn back until it lands, so on the Xbox a shot
+  fired after turning around in a jump leaves at an angle (the "180
+  glitch"). With the rule a player on foot shoots where they aim, from no
+  further back than their eye. It lifts the aim holding wherever it happens,
+  on the ground too (during some animations), not only in mid-air. Each
+  machine fires its own players' shots by its own build: only players on a
+  build that knows 0x10 get the fix, and OpenCE, Custom Edition, console and
+  older Chupathingy players fire as on the Xbox. A machine that knows the
+  rule draws every player's shots by it, though, so it shows an older or
+  OpenCE player's turned shot going where they look while their own machine
+  fired it at an angle. That's only what is drawn: hits follow each
+  shooter's own machine.
 - **A host that says nothing** (OpenCE's, an older Chupathingy, a console
   without Delta) gets the Xbox's rules: no extras. A game played alone
   (split screen) is its own host's.
@@ -1067,8 +1088,13 @@ dedicated server registers them; a game a player hosts offers none).
   to its moderators' queue with what it knows: both players' game names,
   their verified handles when they proved one bound to this host, the map,
   the game type, and the host's refusal counts for the reported machine.
-Never an address. The queue keeps 200: when they are all
-  open, a new report is refused rather than one pushed out.
+Never an address. Unverified reporters of one address also
+  share one reporter's limits (3 a minute, 10 a game), so rejoining as a
+  new player doesn't start them over; the address is compared in memory
+  alone, never kept with a report or sent. The queue keeps 200: when it is
+  full a closed report makes room, then the oldest one the site already
+  took; when every report is open and none is on the site, a new report is
+  refused rather than one pushed out.
 - **OpenCE players** can be reported by their game name. Their reports stay
   on the host: they never go to the site. A report by an OpenCE player isn't
   possible (they can't send REPORT).
@@ -1150,6 +1176,18 @@ the site.
     Headphone 3D, and the room's echo.
   - **EVERYONE** (3): everyone in the game, only when the host allows it
     (off unless set).
+  - **GAME** (5): the game's own rules, the host's to apply, offered only
+    by a host whose VOICE_CONFIG has 0x20 (a Halo 2 host; an older build
+    never says or offers it, and a client says it to no other host).
+    Halo 2's, from its own voice routing: a living player is heard by
+    their side (their team; everyone in co-op or a game without teams)
+    globally, the dead of it too, and by anyone else whose player is
+    within the host's proximity (an enemy too: route 2, from where the
+    speaker stands; a dead listener hears from where they fell). A dead
+    player is heard only by the dead of their side. A player counts as
+    living for one second after they die. The proximity is Halo 2's: its
+    motion sensor's range and a unit and a half (9.5 world units). There
+    is nothing to pick in Halo 2 but GAME or PARTY.
   - Outside a game (the pregame lobby, the postgame) everyone hears
     everyone on any channel but party, if the host's lobby voice is on.
 - **The host's rules** go to each client that agreed to `voice` in
@@ -1181,7 +1219,9 @@ the site.
   MOD_ACTION 6, `sv_mute`, `/mute`) is muted in voice too: the host relays
   none of their frames and tells them in VOICE_CONFIG (flag 0x01, and the
   seconds left), so their game stops sending. A player's own mutes (the
-  chat log's, the Delta Guide's PLAYERS HERE) are their game's alone and never sent.
+  chat log's, the Delta Guide's PLAYERS HERE, Halo 2's VOICE) are their game's alone and never sent.
+  A player their profile blocks (FRIENDS' BLOCKED, by their verified
+  handle) is never played either, whatever the game.
 - **The codec** is Opus (our own copy of Xiph's release), set up as
   OpenCE's voice is, so that a frame could pass between the two unchanged:
   48 kHz mono, 20 ms frames, one a datagram, VOIP with the voice signal,
@@ -1337,9 +1377,10 @@ says that a machine takes these entries.
 
 - **The host** lets a unit take a biped's seat, and sends its AI into one,
   only while every machine in its game has `biped_seats`. While any machine
-  lacks it (a machine without Delta, an older build, a port that does not
-  offer it), a biped's seats are refused and the scripts' orders into them
-  are passed over; vehicles' seats are as always.
+  lacks it (a machine without Delta, an older build, a console build that
+  does not offer it), a biped's seats are refused and the scripts' orders
+  into them are passed over, as before this capability; vehicles' seats are
+  as always.
 - **A client** that offers it takes a rider entering a biped's seat on an
   OpenSauce map, with the same identity, seat and attachment checks as for
   a vehicle. Boarding, ejecting and mounted animations, their key frame
@@ -1571,8 +1612,10 @@ and show their handle until their owner picks its capitals.
   the mark is drawn as a plain outline triangle the height of their
   capitals, in the row's color. `display.scoreboard_icons` off (SCOREBOARD
   ICONS) leaves out the mark and the logos together: names and scores only.
-  Every @ in anyone else's game name is left out, wherever it is, and so
-  are spaces, dots, invisible marks, Deltas and up-pointing triangles left
+  Every @ in anyone else's game name is left out, wherever it is (with
+  the signs that read as one: ©, the circled a's and the combining
+  enclosing circle), and so are combining marks and Hangul fillers, and
+  spaces, dots, invisible marks, Deltas and up-pointing triangles left
   at its front, so " @Milenko", ".@Milenko", "·@Milenko", "ΔMilenko" and
   "▲ Milenko" all show as "Milenko" (and as "Player N" next to a verified
   Milenko). A player who isn't connected to Delta (no
@@ -1583,8 +1626,10 @@ and show their handle until their owner picks its capitals.
   player shows by their verified name, and lets the viewer turn it off. A
   mark is never a role or a ban.
 - **The same name everywhere.** The scoreboard, the postgame report, the
-  lobby, the Delta Guide, chat, the kill feed and the other HUD lines (a player
-  quitting, the name under the crosshair) all show a player the same way:
+  lobby, the Delta Guide, chat, the kill feed, the corner score, the names
+  above heads, the game types' lines (Slayer's target, Oddball, King of the
+  Hill, Race, Bomb) and the other HUD lines (a player quitting, the name
+  under the crosshair) all show a player the same way:
   a verified player by their Delta name, an impersonation as "Player N".
 - **On Delta you play under your verified name.** A Halo profile linked to
   a Delta profile (it would prove: shared, not a guest, with a certificate
@@ -1603,13 +1648,14 @@ and show their handle until their owner picks its capitals.
   later pulls those games in.)
 
 **Look-alikes.** The site and the game read names the same way
-(`lookalike_key` on the site, `identity_lookalike_key` in the game, checked
+(the site's lookalike key, `identity_lookalike_key` in the game, checked
 against the same vectors):
 1. Each character becomes the letter it looks like: A-Z as a-z; 0 o, 1 i,
    3 e, 4 a, 5 s, 7 t, 8 b; @ a, $ s, ! i, | i; the accented Latin letters
    (Latin-1 and Latin Extended-A, U+00C0 to U+017F) as their base letter
-   ("ó" o, "Ä" a, "Ł" l, "ß" s); and the Cyrillic and Greek letters drawn
-   like Latin ones.
+   ("ó" o, "Ä" a, "Ł" l, "ß" s); the full-width digits and Latin letters
+   (U+FF10 to U+FF19, U+FF21 to U+FF3A, U+FF41 to U+FF5A) as the plain
+   ones; and the Cyrillic and Greek letters drawn like Latin ones.
 2. The digits 2, 6 and 9 stay digits, so "milenko2" and "milenko9" are
    different names, as "milenko1" ("miienkoi") is from both.
 3. Everything else is dropped (spaces, separators, signs not above, ×
@@ -1617,14 +1663,17 @@ against the same vectors):
 4. Then rn reads as m, vv as w and l as i.
 
 On the site:
-- A new handle that looks like the handle of a profile that proves who it
-  is in games (it has a device that isn't revoked or signed out) is
+- A new handle that looks like the handle of any profile that proves who
+  it is in games (it has a device that isn't revoked or signed out) is
   refused. It is checked when the name is asked for and again when the
   email link that makes the profile is opened, so a look-alike asked for
-  early can't be made after the real player enrolls.
+  early can't be made after the real player enrolls. The link checks
+  blocked and reserved names again too.
 - Any other look-alike is made, but marked: its public card and service
-  record carry `looks_like` with the older handle, and the admin panel
-  lists it with the reserved and blocked names.
+  record carry `looks_like` with the oldest handle it looks like, and the
+  admin panel lists it with the reserved and blocked names. An admin can
+  clear a mark or move it to another profile whose name looks like it, so
+  a squatter's look-alikes made first can't leave the real player marked.
 - The move to one name marks every existing pair, once: the older profile
   keeps its name clean, and each later one is marked.
 

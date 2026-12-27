@@ -667,7 +667,7 @@
         "join_players": 32,
         "join_players_opt_in": 128,
         "memory_class": 6,
-        "coop": false
+        "coop": true
       },
       {
         "platform": 7,
