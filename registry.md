@@ -105,9 +105,11 @@ never carries: retired ones, and the game list's own.
 | 24 | `mcc_maps` | in use |  | a room-wide content gate for MCC maps, plus HOST_NUMBER (39). No map identity on the wire: MAP (17) carries families 0 to 4 only, so an MCC map is never identified by hash over Delta Peer |
 | 25 | `game_modes` | in use |  |  |
 | 26 | `lobby_ready` | in use |  |  |
-| 27 | `grenade_counts` | proposal |  | a unit's third and fourth grenade counts, plus GRENADE_COUNTS (42); built in Chupathingy, not released |
-| 28 | `biped_seats` | proposal |  | OpenSauce's seats on bipeds; no message of its own. A host lets units take a biped's seat only while every machine in its game has it; built in Chupathingy, not released |
-| 29 | `match_ticket` | proposal |  | matchmaking: a client shows its host the network's signed ticket for its place in the match (MATCH_TICKET, 43); a host offers it only in matchmaking mode. Built in Chupathingy, not released |
+| 27 | `grenade_counts` | in use |  | a unit's third and fourth grenade counts, plus GRENADE_COUNTS (42). Offered by desktop builds since 0.9.2c |
+| 28 | `biped_seats` | in use |  | OpenSauce's seats on bipeds; no message of its own. A host lets units take a biped's seat only while every machine in its game has it. Offered by desktop builds with Custom Edition maps since 0.9.2c |
+| 29 | `match_ticket` | in use |  | matchmaking: a client shows its host the network's signed ticket for its place in the match (MATCH_TICKET, 43); a host offers it only in matchmaking mode. In use since 0.9.3 |
+| 30 | `script_rcon` | in use |  | the scripts' rcon: a host sends a script's line for one player (SCRIPT_LINE, 44); a client sends its scripts' rcon command (SCRIPT_COMMAND, 45). Offered by builds with Lua once that side's scripts are set; a machine without it gets the line as the server's chat line. In use since 0.9.3 |
+| 31 | `shadowrun` | in use |  | the Shadowrun prototype's game type: a host sends its rounds, money and casts (SHADOWRUN_STATE, 46); a client sends its players' purchases and magic (SHADOWRUN_REQUEST, 47). Offered only in Shadowrun mode, since 0.9.3; its messages' layout is a draft. The last bit of the capability word: a second word is planned |
 
 ## Wire IDs
 
@@ -347,6 +349,10 @@ sent; none means any Delta session.
 | 41 | LOBBY_STATE | host to client | `lobby_ready` |
 | 42 | GRENADE_COUNTS | host to client | `grenade_counts` |
 | 43 | MATCH_TICKET | client to host | `match_ticket` |
+| 44 | SCRIPT_LINE | host to client | `script_rcon` |
+| 45 | SCRIPT_COMMAND | client to host | `script_rcon` |
+| 46 | SHADOWRUN_STATE | host to client | `shadowrun` |
+| 47 | SHADOWRUN_REQUEST | client to host | `shadowrun` |
 
 ## Map families
 
