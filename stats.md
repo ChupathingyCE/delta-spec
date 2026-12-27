@@ -15,6 +15,9 @@ what the host saw; nothing a client says about others is taken.
   `port/linux/game/game_events.c`; the site's `analytics.py`): what happened
   in a game, recorded by its host and sent when it ends.
 
+Halo 2 and Halo 3 games also send their full results once they end:
+[title-results.md](title-results.md).
+
 ## Who records
 
 Only a host records. It is on by default and the host's operator or

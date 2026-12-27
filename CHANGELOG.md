@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Title results ([title-results.md](title-results.md)): when a Halo 2 or
+  Halo 3 game ends, its host sends `POST /v1/title_results`, one gzipped
+  JSON document with the game, teams, machines, every player's statistics,
+  medals, weapons and versus counts, and up to 4000 events with positions.
+  It holds what the original games sent their stats services, minus
+  hardware addresses and anything the services keep themselves. Version 1
+  for both titles, in the registry's `title_results`.
 - Services ([services.md](services.md)): the fourteen Delta services every
   title reaches (titles, identity, sessions, content, presence, social, game
   files, playlists, stats, ratings, bans, inbox, file share, achievements),

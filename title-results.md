@@ -1,0 +1,195 @@
+# Title results: Halo 2 and Halo 3
+
+When a Halo 2 or Halo 3 game ends, its host sends the game's full results:
+everything the original game sent to its stats services, so the site can
+build any page from it later. The services keep all of it, including
+fields that no page reads yet. Halo 1 sends none: its carnage report and
+its events batch ([stats.md](stats.md)) and the Legacy wire are unchanged.
+
+The document's versions are in the registry ([registry.md](registry.md#title-results)).
+
+## What the originals sent
+
+Halo 2 sent its stats services three things: one game results record a
+game from the host (the playlist, the variant, the map, times; each of 16
+players' identity, team, place and score, 45 statistics, 24 medals and 45
+damage categories of 7 counts; who killed whom; and up to 1000 events:
+kills with both positions, objective holders about once a second, flag
+captures), a ratings report from every machine, and campaign completion.
+Halo 3 sent the same parts in its own sizes (51 statistics, 55 medals, 61
+damage reporting types of 5 counts, kill and carry events), plus ratings
+and experience, a campaign result and a matchmaking quality report.
+
+This document keeps all of a game's results in one place, so a page can be
+built from it later. The sections below map each statistic and medal to
+the original's.
+
+## Who sends, and when
+
+- **Who:** the host of a Halo 2 or Halo 3 game: a dedicated server, a
+  matchmaking pool server, or a player who hosts and has reporting on. The
+  services take it from a server with a token or from a game they list.
+- **When:** once, a few seconds after the game ends. It is sent again
+  later if there is no answer, like an events batch.
+- **Not sent:** a co-op game, or a game that stops before its end.
+- **Bots:** a game with bots in it is sent and marked (`game.bots`, each
+  player's `bot`). The boards leave such games out.
+
+It is collected on the host only, like the originals' results.
+
+## The upload
+
+`POST /v1/title_results` on the network's site, sent as JSON, gzipped
+(`Content-Type: application/json`, `Content-Encoding: gzip`).
+
+**Who may send:**
+
+- a trusted server, with its events token in
+  `Authorization: Bearer <token>`;
+- any other host, from the address that lists the game. Its `game.invite`
+  says which game.
+
+**Answers:**
+
+- `200 {"ok", "result", "duplicate"}`. The same document sent again is a
+  duplicate.
+- `400`: a bad field (named).
+- `401`: a wrong token.
+- `403`: not a game this address lists.
+- `409`: a different document of a game already kept.
+- `413`: too large (1 MB sent, 4 MB of JSON).
+- `415`: not JSON.
+- `422`: co-op.
+- `429`: too many (one each 10 seconds, 120 an hour, per server).
+
+**Caps:** 128 players, nesting 12 deep, 1024 characters a string, 1024
+keys an object, finite numbers only.
+
+**Storage:** the services keep the document whole, with every field they
+don't know too. They keep one stored document for each game and one for
+each player. The basics get columns of their own for lookups: the title,
+map, game type, times and bots, and each player's name, team, score,
+kills, deaths, assists, betrayals and suicides. The game is linked to its
+carnage report when one came.
+
+## The document (version 1)
+
+```
+{"version": 1, "title": "halo2" | "halo3",
+ "server": {"name", "build", "platform"},
+ "game": {"id" (32 hex, random), "invite"?, "map", "scenario" (tag path),
+          "gametype", "playlist"?, "engine", "teams" (0 or 1), "bots",
+          "started", "ended" (unix), "end_reason": score|time|other,
+          "variant": {setting: value}},
+ "teams": [{"team", "place", "score", "kills", "deaths", "assists",
+            "betrayals", "suicides"}],
+ "machines": [{"machine", "host", "initial_host", "connected", "bot"}],
+ "players": [{"slot", "name", "team", "bot", "quit", "machine", "color"?,
+              "place", "score", "kills", "deaths", "assists", "betrayals",
+              "suicides", "joined", "left" (seconds since the start; -1
+              still in),
+              "statistics": {name: count},
+              "medals": {key: count},
+              "weapons": [{"weapon" (tag folder), "kills", "deaths",
+                           "betrayals", "suicides", "headshots",
+                           "shots_fired", "shots_hit"}],
+              "versus": {"killed": [by slot], "killed_by": [by slot]}}],
+ "weapons": [tag folder, ...],
+ "events": [{"t", "kind": "kill", "killer", "victim" (slots, -1 none),
+             "weapon" (index into weapons, -1 unknown), "killer_pos"?,
+             "victim_pos"?, "headshot"?, "betrayal"?, "suicide"?}
+          | {"t", "kind": "holder" | "flag_score", "player",
+             "objective": flag|bomb|ball|hill, "pos"}],
+ "limits": {"events" (4000), "dropped"}}
+```
+
+`t` is seconds since the game started. Positions are world units
+`[x, y, z]`. Players are their slots in `players`, in the order they joined.
+A kill with `killer` -1 is a death no player caused (a fall, a kill volume);
+`suicide` is a player's own kill.
+Past 4000 events, the rest are dropped and counted. The originals kept a
+1000-entry ring; here nothing is overwritten.
+
+### Halo 2's statistics, by the original's names
+
+Each player's `statistics` uses Halo 2's own names, in `snake_case`. The
+original's index is in parentheses.
+
+| Key | Original | How it's known here |
+| --- | --- | --- |
+| `games_played` | (0) | 1 for every player in the game |
+| `games_quit` | (1) | the player left before the end |
+| `games_completed` | (3) | in the game at its end |
+| `games_won` | (4) | first place, and not everyone tied |
+| `games_tied` | (5) | first place, shared |
+| `kills`, `assists`, `deaths`, `betrayals`, `suicides` | (7-11) | the game's own counts |
+| `most_kills_in_a_row` | (12) | the longest spree (Halo 2's medal record's, if longer) |
+| `seconds_alive` | (13) | counted each tick alive |
+| `ctf_flag_scores`, `ctf_flag_grabs`, `ctf_flag_returns` | (14, 15, 17) | CTF's statistics |
+| `ctf_flag_carrier_kills` | (16) | the Flag Carrier Kill medals |
+| `ctf_bomb_plants`, `ctf_bomb_carrier_kills` | (19, 20) | Assault's medals |
+| `oddball_time_with_ball`, `oddball_ball_carrier_kills`, `oddball_kills_as_carrier` | (23, 26, 25) | Oddball's statistics |
+| `king_kills_on_hill`, `king_kills_from_hill` | (28, 27) | the original's King slots hold these kills, not times |
+| `king_time_on_hill` | (none) | this engine's time on the hill, added |
+| `juggernaut_kills`, `juggernaut_kills_as_juggernaut`, `juggernaut_total_control_time` | (38-40) | Juggernaut: Oddball's engine with its juggernaut ball type |
+| `head_shots` | (damage category headshots, summed) | Halo 2's medal record |
+| `shots_fired`, `shots_hit` | (damage categories, summed) | the game's own counts |
+| `race_laps`, `race_best_lap_time` | (none) | this engine's Race, added |
+
+Times are whole seconds, as the original's were.
+
+These are not sent:
+
+- **Never written by the original:** `games_disconnected` (2), and the
+  unused slots (24, 29-37, 41-42).
+- **Not counted by this engine yet:** `rounds_won` (6), `ctf_bomb_scores`,
+  `ctf_bomb_grabs` and `ctf_bomb_returns` (18, 21, 22), and
+  `territories_taken` / `territories_lost` (43, 44, except on King).
+
+### Halo 2's medals
+
+Halo 2's 24 medals use the carnage report's keys (`multiple_kill_2` ...
+`bomb_defused`), in the original's order. Two medals are always 0,
+as in the original: `killed_vehicle` (10) and `bomb_defused` (23).
+
+### Weapons
+
+The original kept its 45 damage categories. This document keys them by the
+weapon's tag folder instead, the way Halo 1's events name weapons. It
+gives the same seven counts.
+
+A Halo 2 or Halo 3 level names its tags flat, and its weapon's damage
+after the weapon: `h2\weapons\smg bullet damage` and `h2\weapons\smg
+melee` count for `h2\weapons\smg`. Damage of no weapon (a fall, a kill
+volume) is `globals`.
+
+### What the originals sent that this does not
+
+- **Hardware addresses of the machines.** Never sent: no hardware ID leaves
+  a copy ([stats.md](stats.md#players)).
+- **XUIDs.** A player's profile is confirmed by their own copy's claim
+  (its own report), never by the host's word.
+- **Clan, levels and rating.** The services keep these
+  (clans, matchmaking), not the host.
+- **Appearance.** Delta's appearance sync has it. The document carries the
+  armor color.
+- **The host's controller settings.** They describe the host console, not
+  the game.
+- **Ratings and Live leaderboards.** The services work them out from these
+  results.
+- **Campaign results.** Co-op and campaign games are never recorded
+  ([stats.md](stats.md#who-records)).
+
+### Halo 3
+
+A Halo 3 game sends the same document. It already has:
+
+- the game, variant, teams and machines;
+- every player's counts, weapons and versus;
+- kill events with positions;
+- Halo 3's medals by the map's names.
+
+Halo 3's own statistics (its 51), its medal slots by the original's
+indexes, its 61 damage reporting types, and its carry events from each
+game type are not collected yet. They will be added to the same
+document under the same keys scheme, version 1.
