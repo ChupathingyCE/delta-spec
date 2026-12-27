@@ -128,6 +128,7 @@ of a game.
 | [list.md](list.md) | the game list: a host's fields, pings before joining |
 | [services.md](services.md) | the Delta services every title reaches, `/v1/services`, and the signed game files |
 | [stats.md](stats.md) | reports, the event batch, medals, map facts |
+| [title-results.md](title-results.md) | a Halo 2 or Halo 3 game's full results, as the host sends them |
 | [control.md](control.md) | server roles, accounts, the link to the site, shared ban lists |
 | [link.md](link.md) | profiles, device identity, devices, the doorbell, clans |
 | [clients.md](clients.md) | registering an app that signs players in on the site |
