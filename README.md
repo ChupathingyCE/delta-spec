@@ -26,7 +26,8 @@ different.
   ([federation.md](federation.md)).
 
 Everything by date: [CHANGELOG.md](CHANGELOG.md). What's next:
-[roadmap.md](roadmap.md).
+[roadmap.md](roadmap.md), and every online area by title:
+[online-features.md](online-features.md).
 
 ## Compatibility
 
@@ -166,6 +167,7 @@ of a game.
 | [forge.md](forge.md) | Forge layout files (`.hmv`), byte by byte, and the checks a reader makes |
 | [compatibility.md](compatibility.md) | what works in each title, file sets, and Legacy play both ways |
 | [roadmap.md](roadmap.md) | each part's status, and what's coming |
+| [online-features.md](online-features.md) | every online area in Halo 1, Halo 2, Halo 3 and ODST, against the originals |
 | [federation.md](federation.md) | draft: networks run by different people working together: names, node certificates, signed requests, marks, and networks that don't moderate |
 | [social/](social/README.md) | Delta Social (draft): friends, presence, invites and joins, parties, party chat, chat, voice, clans, platforms, moderation |
 | [MOVING.md](MOVING.md) | what lives in this repository, and what stays with the game |
