@@ -24,7 +24,7 @@ it, and the network its site runs is one network among others.
 | Games reading qualified names; cross-network lists, matchmaking and play | Planned |
 | Reputation, graduated steps, shared blocklists, probation | Planned |
 | Node revocation list | Planned |
-| Donated matchmaking servers | Planned |
+| Donated matchmaking servers, on any network | Planned, February-March |
 
 ## The idea
 
@@ -353,13 +353,26 @@ they set, logged and reversible with a reason:
 
 ## Donated servers (Planned)
 
-People can donate matchmaking servers to a network: opt-in, approved by
-that network's staff, moderated by it, with results the donor can't fake.
-A donated server belongs to one network, and its certificate and the
-settings pushed to it are signed by that network's keys. Donors get credit
-(an opt-in name on the network's roster of servers, a badge tier), never
-in-game perks. A network can publish the roster of all its matchmaking
-servers and who runs them.
+**Planned, February-March.** Anyone can donate a matchmaking server to
+their home network, whichever network that is. Every network runs the
+same steps for its own pool:
+
+- **Opt-in.** The server's owner turns it on and names the network's
+  domain. A donated server belongs to exactly one network.
+- **Approval.** That network checks the server against its requirements
+  and its staff approve it.
+- **Settings.** The network pushes the server's playlists and settings,
+  signed by its keys.
+- **Bans and moderation** are the network's, as on its own servers.
+- **Results the owner can't fake.** The network issues the server a
+  donated-server key under its roots, and can revoke it. A game's result
+  counts only when the players' own signed reports agree with it.
+- **A public roster** of the network's servers and who runs them, by name
+  only. No address is ever on it.
+
+Players from networks the home network trusts can be matched onto a
+donated server, under the home network's rules. Owners get credit (an
+opt-in name on the roster, a badge tier), never perks in a game.
 
 ## Order of work
 
