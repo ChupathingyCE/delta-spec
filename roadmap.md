@@ -25,7 +25,7 @@ not promises. What a part does is on its own page; what changed is in
 | Game files ([services.md](services.md#game-files)) | In testing | built; no set published yet |
 | Moderation: server bans and shared ban lists ([control.md](control.md)) | Shipped | |
 | Network-wide matchmaking bans | Planned | January |
-| Federation: names and the node core ([federation.md](federation.md)) | In testing | between two test networks |
+| Federation: names, the node core, friends and presence between networks ([federation.md](federation.md)) | In testing | between two test networks on separate domains |
 | Federation in games and between networks' social parts | Planned | after New Year |
 | Donated matchmaking servers | Planned | after New Year |
 | Ranks and ratings | Planned | January, with per-title stats |
@@ -49,7 +49,8 @@ not promises. What a part does is on its own page; what changed is in
 
 - Network marks and tabs in every title, and mixed-network games keyed on
   qualified IDs.
-- Friends, presence, invites, parties and messages between networks.
+- Invites, parties and messages between networks, and games reading
+  qualified names; cross-network lists and matchmaking.
 - Reputation, the graduated steps, shared blocklists and node revocation.
 - Donated matchmaking servers, and a guide for running your own node.
 
