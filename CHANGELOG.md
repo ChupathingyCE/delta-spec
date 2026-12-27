@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Legacy compatibility for OpenCE's network versions 45 and 46. Wire
+  `chupa-45a` (0.9.3) offers the join features 45 added to hosts that read
+  them, and its hosts always set the advertisement's flag 0x08, which now
+  has that meaning beside the older GulchCE one. Version 46 (a roster
+  preview, lobby status and lobby chat, all optional) is joined by the
+  signed table's row for `chupa-45a`; hosts still announce 44. A signed
+  table may now be up to 65,536 bytes with layout aliases, but is published
+  at 16,384 or less while older builds play. versioning.md also writes down
+  the frag and plasma grenade options (0x27, 0x28), the shorter wait for an
+  unmarked machine (1.5 seconds), the hit line-of-sight rule while its check
+  is rewritten, and how a client reads Content Evolved's hosts
+  ([versioning.md](versioning.md), [registry.md](registry.md#wires),
+  registry.json, [peer.md](peer.md#mcc-games)).
 - Capabilities 27 `grenade_counts` and 28 `biped_seats` are in use (desktop
   builds since 0.9.2c), and 29 `match_ticket` since matchmaking went live.
   New and in use since 0.9.3: 30 `script_rcon`, with messages 44
