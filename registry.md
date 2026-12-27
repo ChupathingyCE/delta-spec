@@ -483,6 +483,8 @@ line feed and part of the label.
 | --- | --- | --- |
 | `chupathingy identity issuer v1\n` | signature | the issuer certificate (CISS) ([link.md](link.md)) |
 | `chupathingy device cert v1\n` | signature | a device certificate (CDEV) ([link.md](link.md)) |
+| `delta node cert v1\n` | signature | a node certificate (CNOD), draft ([federation.md](federation.md#node-certificates-cnod)) |
+| `delta node request v1\n` | signature | a request between nodes, draft ([federation.md](federation.md#signed-requests)) |
 | `chupathingy nameplate v1\n` | signature | a nameplate grant (CPLT) ([link.md](link.md#nameplates)) |
 | `chupathingy grant v1\n` | signature | a grant record (CGRT), draft ([link.md](link.md#grants-draft)) |
 | `chupathingy device revocations v1\n` | signature | the revocation list (CREV) ([link.md](link.md)) |

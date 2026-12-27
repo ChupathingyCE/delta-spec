@@ -20,7 +20,7 @@ Text on these pages is licensed CC BY 4.0.
 | Delta Peer ([peer.md](../peer.md)) | chat, voice, party teams, moderation, reports and verified names between machines in one game |
 | Delta List ([list.md](../list.md)) | the listed game a friend is in (its name, map, counts) |
 | Delta Control ([control.md](../control.md)) | a dedicated server's roles, mutes, bans and shared ban lists |
-| Federation ([federation.md](../federation.md), proposal) | names as `handle:domain` across networks |
+| Federation ([federation.md](../federation.md), draft) | names as `handle:domain` across networks |
 
 ## The pages
 
@@ -86,5 +86,5 @@ Within one network, handles are unqualified (`milenko`). With federation
 qualified name, `handle:domain` (`milenko:chupathingy.org`). A network
 answers its own players unqualified or qualified, and other networks'
 players always qualified. Each page shows how its fields look then.
-Social features between networks are a later step of the federation
-proposal; nothing on these pages works across networks today.
+Social features between networks are planned
+([federation.md](../federation.md#what-crosses-what-stays)); nothing on these pages works across networks today.

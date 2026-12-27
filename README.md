@@ -64,7 +64,7 @@ documentation, not in these pages.
 | Delta Control | in use |
 | Delta Link | in use |
 | Registry | in use; new numbers by pull request |
-| Federation | proposal |
+| Federation | draft: names and the node core built, the rest planned |
 | Delta Social | draft; most of it in use, some parts proposed |
 
 ## For developers
@@ -135,7 +135,7 @@ of a game.
 | [security.md](security.md) | how Delta treats hostile input, and where each part's checks are |
 | [ports.md](ports.md) | a port's path to playing with everyone, with the reference client and its tools |
 | [forge.md](forge.md) | Forge layout files (`.hmv`), byte by byte, and the checks a reader makes |
-| [federation.md](federation.md) | proposal: other networks running their own accounts and servers, with names checked across all of them |
+| [federation.md](federation.md) | draft: networks run by different people working together: names, node certificates, signed requests, marks, and networks that don't moderate |
 | [social/](social/README.md) | Delta Social (draft): friends, presence, invites and joins, parties, party chat, chat, voice, clans, platforms, moderation |
 | [MOVING.md](MOVING.md) | what lives in this repository, and what stays with the game |
 
