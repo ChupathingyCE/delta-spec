@@ -10,7 +10,7 @@ single page the spec started as, now `README.md`'s history), the
 
 | Files | What they are |
 | --- | --- |
-| `README.md`, `peer.md`, `versioning.md`, `list.md`, `stats.md`, `title-results.md`, `services.md`, `control.md`, `link.md`, `clients.md`, `security.md`, `ports.md`, `federation.md`, `forge.md`, `compatibility.md`, `roadmap.md` | the spec (CC BY 4.0) |
+| `README.md`, `peer.md`, `versioning.md`, `list.md`, `stats.md`, `title-results.md`, `services.md`, `control.md`, `link.md`, `clients.md`, `security.md`, `ports.md`, `federation.md`, `forge.md`, `compatibility.md`, `roadmap.md`, `online-features.md` | the spec (CC BY 4.0) |
 | `registry.md`, `registry.json` | every assigned number |
 | `layouts.json` | the layout facts by network version |
 | `reference/` | the reference client, its golden packets (`golden.h`), `conformance.py` and `loopback_host.sh` (MIT) |

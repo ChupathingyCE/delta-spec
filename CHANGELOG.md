@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- [online-features.md](online-features.md): every online area (play,
+  social, stats and media, fair play, networks) in Halo 1, Halo 2, Halo 3
+  and ODST, with what the original games had and what is an extra.
 - Federation: friend requests and accepts, friends-only presence (a
   stranger and an unknown name get the same answer as offline) and bans
   kept per network have been tested over HTTPS between two test networks

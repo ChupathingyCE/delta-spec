@@ -4,6 +4,9 @@ Where Delta stands, part by part, and what comes next. Months are goals,
 not promises. What a part does is on its own page; what changed is in
 [CHANGELOG.md](CHANGELOG.md).
 
+Every online area by title (Halo 1, Halo 2, Halo 3 and ODST), with what
+the original games had: [online-features.md](online-features.md).
+
 ## Status
 
 | Part | Status | Since or when |
@@ -23,13 +26,15 @@ not promises. What a part does is on its own page; what changed is in
 | Server badges ([peer.md](peer.md#server-badges)) | Planned | built; no badge keys issued yet |
 | Voice ([peer.md](peer.md#voice)) | Shipped | 0.9.1; Halo 2's GAME channel in 0.9.3a |
 | Game files ([services.md](services.md#game-files)) | In testing | built; no set published yet |
-| Moderation: server bans and shared ban lists ([control.md](control.md)) | Shipped | |
-| Network-wide matchmaking bans | Planned | January |
+| Moderation: server bans and shared ban lists ([control.md](control.md)) | Shipped | Halo 1; Halo 2 and Halo 3 servers January-February |
+| Network-wide bans and appeals | Planned | January-February |
 | Federation: names, the node core, friends and presence between networks ([federation.md](federation.md)) | In testing | between two test networks on separate domains |
-| Federation in games and between networks' social parts | Planned | after New Year |
-| Donated matchmaking servers | Planned | after New Year |
-| Ranks and ratings | Planned | January, with per-title stats |
-| File share, achievements | Planned | later |
+| Federation in games and play across networks | Planned | February-March |
+| Donated matchmaking servers | Planned | February-March |
+| Ranks and ratings | Planned | January-February, after per-title stats |
+| Veto and lobby votes | Planned | January-February |
+| File share, screenshots, achievements, heatmaps for Halo 2 and Halo 3 | Planned | January-February |
+| Films and theater | Planned | February-March |
 
 ## Next
 
@@ -45,7 +50,7 @@ not promises. What a part does is on its own page; what changed is in
 - Halo 3's lobby as a party, Halo 3's messages and clans, Halo 1's colors on
   the profile.
 
-**After New Year: federation.**
+**February-March: federation, donated servers, films.**
 
 - Network marks and tabs in every title, and mixed-network games keyed on
   qualified IDs.
