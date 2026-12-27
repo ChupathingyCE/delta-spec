@@ -1,7 +1,9 @@
 # Matchmaking
 
-**Status: proposal.** Built in Chupathingy behind flags, not released. Open
-for comment: numbers, names and timeouts may change before it's adopted.
+**Status: in use.** Chupathingy's network runs it for Halo 1 (since
+2026-12-09), Halo 2 and Halo 3 (since 2026-12-25), one pool of servers per
+title. Open for comment: timeouts may still change, and nothing here rates
+players yet.
 
 Pick a playlist, wait in its queue alone or with your party, and the network
 puts a game together and sends everyone to a server. A network that runs
@@ -26,19 +28,55 @@ A network publishes its matchmaking playlists. Each has:
 | `teams` | 2 for team games, 0 for free for all |
 | `min_players`, `max_players` | a game starts with at least the first, fills up to the second |
 | `largest_party` | the biggest party that may queue |
-| entries | map and game type pairs, weighted, that the network picks from |
+| `title` | the game it is for ([registry.md](../registry.md#titles)); none is Halo 1 |
+| `category` | optional: `ranked` or `social`, shown to the game as it is |
+| `needs` | optional: a map set every player must have (below) |
+| `bots_after` | optional: seconds before a short match starts with bots (below; 25 unless it says, 0 never) |
+| entries | map and game type pairs, weighted, that the network picks from. An entry may say its own `needs`, its `min_players` (players and bots together: an entry needing more is not picked for a smaller match) and `skip_after_veto` (kept for a veto, which isn't built yet) |
+
+A game keeps at most 8 playlists of a title, and a match never holds more
+than 16 players for now.
+
+### Titles
+
+Every playlist is one title's, and each title has its own list and its own
+pool. A copy is shown and searches only its own title's playlists (the
+`title` it says; a copy that says none is Halo 1's). A party searches only
+when every member last said the playlist's title. No match mixes titles,
+and a pool server is offered only the playlists it names.
+
+### Map sets
+
+A playlist or an entry may need a set of maps or files past the ones every
+copy has. A copy says the sets it has (`has`, at most 8 short names, never
+map names); a copy that never said is taken for the Xbox maps alone.
+
+| Set | What it is |
+| --- | --- |
+| `xbox` | Halo 1: the Xbox's maps (every copy). Halo 2: the Xbox disc's files |
+| `ce` | Halo 1: Custom Edition's stock multiplayer maps |
+| `mcc` | Halo 2 and Halo 3: MCC's files |
+| `xbox360` | Halo 3: the Xbox 360 disc's files |
+
+An entry is played only when every player of the match has its set. A
+search for a playlist none of whose entries the party can play is refused
+(`needs_maps`), and a copy that says `has` is not shown a playlist it can't
+play, so it doesn't push out one it can. A Halo 2 or Halo 3 copy has one
+set of files, and a pool server that says its set (`files`) is given only
+that set's playlists.
 
 ## The client
 
-`GET /v1/match` answers `{"playlists": [{"id", "name", "teams",
-"min_players", "max_players", "largest_party", "searching"}],
-"ticket_key"}`. `searching` is a count of players searching that playlist,
+`GET /v1/match[?title=halo2][&has=xbox,ce]` answers `{"playlists": [{"id",
+"name", "teams", "min_players", "max_players", "largest_party", "title",
+"category"?, "needs"?, "searching"}], "ticket_key"}`. `searching` is a count of players searching that playlist,
 never names. A network without matchmaking answers 404, and the client
 shows no matchmaking.
 
 `POST /v1/match`, signed in the way the network's party requests are (a
 player key or a device token; a copy with no account is a guest), with
-`{"action", "playlist"?, "players"?, "match"?}`:
+`{"action", "playlist"?, "players"?, "match"?, "title"?, "has"?,
+"regions"?}`:
 
 | Action | What it does |
 | --- | --- |
@@ -81,7 +119,25 @@ The answer has `state`:
 - `no_game`: nothing was found in 10 minutes.
 
 A refusal is `{"error", "reason"}`, `reason` one of `leader`, `party_size`,
-`playlist`, `busy`, `off`.
+`playlist`, `title`, `needs_maps`, `banned`, `standing`, `busy`, `bad`,
+`off`.
+
+### Bots
+
+When too few search for a while (the playlist's `bots_after`), the network
+starts the match with whoever is searching and asks the server for bots: at
+most 3 for each player, the whole game never past the playlist's
+`max_players`. Only a server whose status says `"bots": true` gets such a
+match. Bots need no ticket, never take a reserved player's place, leave
+with the player they came for, and are never in the result. A player who
+searches after a match formed goes into the next one.
+
+### Standing
+
+A network may keep players with an open play or matchmaking ban out of the
+queue (`banned`), and a playlist may say `"ranked": true` to take only
+profiles in good standing (`standing`: a profile with a confirmed email,
+two-step sign-in and no open ban). Social playlists stay open to guests.
 
 ## The server
 
@@ -91,12 +147,12 @@ pool**: its admins put a linked server in it. A server says it runs in
 matchmaking mode, but that never puts it in the pool: a network leaves
 alone a linked server in matchmaking mode that it didn't put there. Its
 status adds `match:
-{"state", "playlists", "id"?, "invite"?, "arrived"?, "refused"?,
-"result"?}`, `state` one of `idle`, `reserved`, `waiting`, `playing`,
+{"state", "playlists", "files"?, "bots"?, "id"?, "invite"?, "arrived"?,
+"refused"?, "result"?}`, `state` one of `idle`, `reserved`, `waiting`, `playing`,
 `done`.
 
 The network's answer adds `match: {"id", "playlist", "map", "game_type",
-"teams", "min_players", "expires", "now", "ticket_key", "players":
+"teams", "min_players", "bots"?, "expires", "now", "ticket_key", "players":
 [{"account", "slot", "team", "players", "kind"}]}` for an idle server,
 `match_cancel` (an ID) to call off a match that hasn't started, and
 `match_done` (an ID) once it has the result. `now` is the network's clock
@@ -188,8 +244,8 @@ for anyone).
 `completed: false` comes with a `reason` (`no_players`). Networks keep
 results with the players' accounts or guest IDs, the playlist, the teams,
 scores, and quit, dodge, no-show and couldn't-reach flags, so skill
-ratings can be worked out later. Nothing in
-this proposal rates or ranks players yet.
+ratings can be worked out later. Nothing on
+this page rates or ranks players yet.
 
 ## Privacy
 

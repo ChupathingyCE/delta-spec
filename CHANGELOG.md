@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Matchmaking is in use: Chupathingy's network runs it for Halo 1, Halo 2
+  and Halo 3, a pool of servers per title
+  ([social/matchmaking.md](social/matchmaking.md)). Playlists say their
+  `title`, an optional `category` (ranked or social), the map set they
+  `needs`, and `bots_after`; entries may say `needs`, `min_players` and
+  `skip_after_veto`. A copy says the sets it has (`has`: `xbox`, `ce`,
+  `mcc`, `xbox360`) and is shown only what it can play, at most 8 a title.
+  A short match starts with bots (at most 3 a player) on servers that say
+  they can add them, ranked playlists take profiles in good standing, and
+  matches stay at 16 players for now. control.md gains the pool server's
+  side ([control.md](control.md#matchmaking)).
 - Title results ([title-results.md](title-results.md)): when a Halo 2 or
   Halo 3 game ends, its host sends `POST /v1/title_results`, one gzipped
   JSON document with the game, teams, machines, every player's statistics,
