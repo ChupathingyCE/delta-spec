@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Titles: which game a copy plays (1 Halo 1, 2 Halo 2, 3 Halo 3, then
+  Stubbs, the Shadowrun prototype, ODST and Reach, the last two hidden).
+  One Delta profile plays every title, and each title keeps its own lists,
+  games and stats; a record that says none is Halo 1's. A Halo 2 or Halo 3
+  host says its title in LAN advertisement byte 16 and listing stamp byte
+  7, and sets the closed bit on its network version, which every Halo
+  build already reads as not joinable. A report's game may say its
+  `title` ([registry.md](registry.md#titles), registry.json's `titles`,
+  [peer.md](peer.md#the-advertisement), [stats.md](stats.md)).
 - Legacy compatibility for OpenCE's network versions 45 and 46. Wire
   `chupa-45a` (0.9.3) offers the join features 45 added to hosts that read
   them, and its hosts always set the advertisement's flag 0x08, which now
