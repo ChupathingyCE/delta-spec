@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Donated servers (Planned, February-March): a server is donated to its
-  owner's home network, whichever that is, and every network runs the
+- Donated servers (Planned, February-March): a server is donated to the
+  home network of whoever runs it, whichever that is, and every network runs the
   same steps ([federation.md](federation.md#donated-servers-planned)).
 - [online-features.md](online-features.md): every online area (play,
   social, stats and media, fair play, networks) in Halo 1, Halo 2, Halo 3

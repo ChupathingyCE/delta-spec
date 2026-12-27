@@ -357,21 +357,21 @@ they set, logged and reversible with a reason:
 their home network, whichever network that is. Every network runs the
 same steps for its own pool:
 
-- **Opt-in.** The server's owner turns it on and names the network's
+- **Opt-in.** Whoever runs the server turns it on and names the network's
   domain. A donated server belongs to exactly one network.
 - **Approval.** That network checks the server against its requirements
   and its staff approve it.
 - **Settings.** The network pushes the server's playlists and settings,
   signed by its keys.
 - **Bans and moderation** are the network's, as on its own servers.
-- **Results the owner can't fake.** The network issues the server a
+- **Results the donor can't fake.** The network issues the server a
   donated-server key under its roots, and can revoke it. A game's result
   counts only when the players' own signed reports agree with it.
 - **A public roster** of the network's servers and who runs them, by name
   only. No address is ever on it.
 
 Players from networks the home network trusts can be matched onto a
-donated server, under the home network's rules. Owners get credit (an
+donated server, under the home network's rules. Donors get credit (an
 opt-in name on the roster, a badge tier), never perks in a game.
 
 ## Order of work
