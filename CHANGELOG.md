@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Capabilities 27 `grenade_counts` and 28 `biped_seats` are in use (desktop
+  builds since 0.9.2c), and 29 `match_ticket` since matchmaking went live.
+  New and in use since 0.9.3: 30 `script_rcon`, with messages 44
+  SCRIPT_LINE and 45 SCRIPT_COMMAND (a server's Lua scripts and its players'
+  scripts talking over rcon, as on Custom Edition), and 31 `shadowrun`, with
+  messages 46 SHADOWRUN_STATE and 47 SHADOWRUN_REQUEST (the Shadowrun
+  prototype's game type; the layout of its state is still a draft). Bit 31
+  is the last of the capability word: a second word is planned. peer.md
+  gains "Grenade counts" ([peer.md](peer.md#capability-registry),
+  [registry.md](registry.md), registry.json).
 - HELLO's local players: after the modes, a byte with the players the
   machine may play with (1 to 4: its first and each other controller that
   could join it by split screen), then 3 reserved bytes. A host waits for a
