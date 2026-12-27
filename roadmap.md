@@ -1,0 +1,63 @@
+# What's coming
+
+Where Delta stands, part by part, and what comes next. Months are goals,
+not promises. What a part does is on its own page; what changed is in
+[CHANGELOG.md](CHANGELOG.md).
+
+## Status
+
+| Part | Status | Since or when |
+| --- | --- | --- |
+| Game list ([list.md](list.md)) | Shipped | Halo 1 from the start; Halo 2 and Halo 3 lists in 0.9.3 |
+| Device identity and the issuer ([link.md](link.md#device-identity)) | Shipped | 0.9.1 |
+| Delta Peer ([peer.md](peer.md)) | Shipped | capabilities up to 31 assigned by 0.9.3 |
+| Friends, presence, invites, parties ([social/](social/README.md)) | Shipped | 0.9.1; Halo 2's menus in 0.9.3a |
+| Profiles: one for every title ([link.md](link.md#profiles)) | Shipped | 0.9.3 |
+| Profiles as site accounts with email and two-step sign-in | In testing | the new site, 2026-12-30 |
+| Matchmaking ([social/matchmaking.md](social/matchmaking.md)) | Shipped | Halo 1 on 2026-12-09; Halo 2 and Halo 3 servers on 2026-12-25, their menus in 0.9.3a |
+| Matchmaking on Xbox and Xbox 360 files | In testing | 0.9.3a |
+| Stats: carnage reports, events, title results ([stats.md](stats.md), [title-results.md](title-results.md)) | Shipped | Halo 1 from the start; Halo 2 and Halo 3 results in 0.9.3a |
+| Stats: per-title service records and boards | Planned | January |
+| Nameplates (CPLT) | In testing | 0.9.3a |
+| Grants (CGRT) | In testing | signed by the site; games read them in January |
+| Server badges ([peer.md](peer.md#server-badges)) | Planned | built; no badge keys issued yet |
+| Voice ([peer.md](peer.md#voice)) | Shipped | 0.9.1; Halo 2's GAME channel in 0.9.3a |
+| Game files ([services.md](services.md#game-files)) | In testing | built; no set published yet |
+| Moderation: server bans and shared ban lists ([control.md](control.md)) | Shipped | |
+| Network-wide matchmaking bans | Planned | January |
+| Federation: names and the node core ([federation.md](federation.md)) | In testing | between two test networks |
+| Federation in games and between networks' social parts | Planned | after New Year |
+| Donated matchmaking servers | Planned | after New Year |
+| Ranks and ratings | Planned | January, with per-title stats |
+| File share, achievements | Planned | later |
+
+## Next
+
+**January: the Delta upgrade.**
+
+- A second capability word: the first one's 32 bits are taken.
+- Stats in a per-title model (matches, players, events), with Halo 2 and
+  Halo 3 service records, boards and heatmaps.
+- Ranks: matchmade games only, each title by its own rules.
+- Network-wide matchmaking bans, with play, matchmaking, voice and chat
+  bans kept apart.
+- Games reading grants (Halo 3's staff pieces, the Pro role).
+- Halo 3's lobby as a party, Halo 3's messages and clans, Halo 1's colors on
+  the profile.
+
+**After New Year: federation.**
+
+- Network marks and tabs in every title, and mixed-network games keyed on
+  qualified IDs.
+- Friends, presence, invites, parties and messages between networks.
+- Reputation, the graduated steps, shared blocklists and node revocation.
+- Donated matchmaking servers, and a guide for running your own node.
+
+**Later.**
+
+- File share and achievements.
+- Join signaling version 5 (a proposal), once the second capability word
+  gives it a number.
+
+Halo 1's Legacy compatibility holds through all of it
+([compatibility.md](compatibility.md#legacy-players-opence-44-45-46)).

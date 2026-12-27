@@ -133,6 +133,6 @@ network qualified where it must tell two apart (`[BGB] church:example.org`).
 Members from other networks would need cross-network invites (a later
 step).
 
-"Ranks" here are clan roles, not player progression ranks (see
-[comparison.md](comparison.md)). How a network lets players make and edit
+"Ranks" here are clan roles, not player progression ranks (those are
+planned: [roadmap.md](../roadmap.md)). How a network lets players make and edit
 a clan, its ranks and its emblem is that network's own.
