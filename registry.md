@@ -535,7 +535,8 @@ go, reports and playlists), the closed bit above, and the number a Halo 2
 or Halo 3 host says in its LAN advertisement (byte 16) and its internet
 listing (stamp byte 7). A list believes the title a game says; a game that
 says none is Halo 1's (or the Shadowrun prototype's, by its engine), never
-told by its map's name.
+told by its map's name. The services that carry titles:
+[services.md](services.md).
 
 ## Other numbers
 
