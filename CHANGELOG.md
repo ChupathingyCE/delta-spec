@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Services ([services.md](services.md)): the fourteen Delta services every
+  title reaches (titles, identity, sessions, content, presence, social, game
+  files, playlists, stats, ratings, bans, inbox, file share, achievements),
+  `GET /v1/services` and the 501 a planned service's path answers, Halo 2's
+  and Halo 3's player IDs, gamertags and guests, the content check before a
+  join, and the signed game files' format (per title and language, a
+  manifest with its own signing prefix, limits, falling back to the last
+  verified set).
 - Titles: which game a copy plays (1 Halo 1, 2 Halo 2, 3 Halo 3, then
   Stubbs, the Shadowrun prototype, ODST and Reach, the last two hidden).
   One Delta profile plays every title, and each title keeps its own lists,
@@ -22,7 +30,7 @@
   the frag and plasma grenade options (0x27, 0x28), the shorter wait for an
   unmarked machine (1.5 seconds), the hit line-of-sight rule while its check
   is rewritten, and how a client reads Content Evolved's hosts
-  ([versioning.md](versioning.md), [registry.md](registry.md#wires),
+  ([versioning.md](versioning.md), [registry.md](registry.md#wire-ids),
   registry.json, [peer.md](peer.md#mcc-games)).
 - Capabilities 27 `grenade_counts` and 28 `biped_seats` are in use (desktop
   builds since 0.9.2c), and 29 `match_ticket` since matchmaking went live.

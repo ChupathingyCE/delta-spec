@@ -126,6 +126,7 @@ of a game.
 | [versioning.md](versioning.md) | the legacy number, wire IDs and their ranges, layout facts by network version and playing a range (and [layouts.json](layouts.json)), the signed table, legacy compatibility, join reasons |
 | [registry.md](registry.md) | every assigned number in one place: platforms, capability bits, wire IDs, network versions, ports (and [registry.json](registry.json)) |
 | [list.md](list.md) | the game list: a host's fields, pings before joining |
+| [services.md](services.md) | the Delta services every title reaches, `/v1/services`, and the signed game files |
 | [stats.md](stats.md) | reports, the event batch, medals, map facts |
 | [control.md](control.md) | server roles, accounts, the link to the site, shared ban lists |
 | [link.md](link.md) | profiles, device identity, devices, the doorbell, clans |
