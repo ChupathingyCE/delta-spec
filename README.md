@@ -1,19 +1,43 @@
 # Delta
 
-> **Draft for discussion.** This is the work Chupathingy already has, separated out so other projects can read it and shape a shared spec. Nothing here is final: open an issue for anything that should be in, out or different.
+Delta is the online side of Halo 1, Halo 2 and Halo 3: the server list,
+friends and parties, matchmaking, profiles and stats. It is an open spec,
+these pages, with a [reference server](https://github.com/ChupathingyCE/delta-server)
+anyone can run. Open an issue for anything that should be in, out or
+different.
 
-Delta is an open network layer for Halo: the part of Halo online that the
-original game never had. These pages are its specification. They are given
-to the wider community, and anyone may build a client, server, port or tool
-that speaks it.
+## What's new
 
-Delta is the name of the shared spec, not of any one program or network.
-Chupathingy is one implementation of it, and its site runs one network
-among others ([federation.md](federation.md)). The name is open to change
-if the projects that build on it agree on another.
+- **Every title.** One Delta profile plays Halo 1, Halo 2 and Halo 3, and
+  each title has its own numbers, lists and stats
+  ([registry.md](registry.md#titles), [services.md](services.md)).
+- **Matchmaking is in use**, with a pool of servers per title, map and
+  file sets, bots for short matches, and signed match tickets
+  ([social/matchmaking.md](social/matchmaking.md)).
+- **Title results**: a Halo 2 or Halo 3 game's full results
+  ([title-results.md](title-results.md)).
+- **Profiles**: looks kept per title, nameplates, and grants as a draft
+  ([link.md](link.md#profiles)).
+- **Legacy compatibility** with OpenCE's network versions 44, 45 and 46
+  ([versioning.md](versioning.md#legacy-compatibility)).
+- **Federation** has node certificates and signed requests between nodes;
+  marks in games and social between networks are planned
+  ([federation.md](federation.md)).
 
-This repository holds the spec only. It is separate from any
-implementation.
+Everything by date: [CHANGELOG.md](CHANGELOG.md). What's next:
+[roadmap.md](roadmap.md).
+
+## Compatibility
+
+| | Halo 1 | Halo 2 | Halo 3 |
+| --- | --- | --- | --- |
+| Game list, profile, friends | yes | yes | yes |
+| Matchmaking | Xbox and Custom Edition maps | MCC files; Xbox files in testing | MCC files; Xbox 360 files in testing |
+| Stats | reports and events | reports and full results | reports and full results |
+| Plays with Legacy (OpenCE 44 to 46) | yes, both ways | no Legacy side | no Legacy side |
+
+The full tables, with what a Legacy player can and can't do on a Delta
+host and the other way round: [compatibility.md](compatibility.md).
 
 ## Two wires
 
@@ -28,7 +52,12 @@ It runs beside it:
    server control.
 
 A game, port or server without Delta still plays with everyone: it just
-doesn't get the extras.
+doesn't get the extras. Halo 2 and Halo 3 have their own game protocols;
+Delta's services are the same for them.
+
+Delta is the name of the shared spec, not of any one program or network.
+Chupathingy is one implementation of it, and its site runs one network
+among others ([federation.md](federation.md)).
 
 ## Who it's for
 
@@ -42,7 +71,7 @@ project, and nothing is secret but signing keys.
 | Implementation | What it is | Status |
 | --- | --- | --- |
 | [Chupathingy](https://github.com/ChupathingyCE/chupathingyce) | the game (PC, Mac, Linux, Android, consoles), its dedicated server and its site | implements Peer, List, Stats, Control, Link and Social |
-| [delta-server](https://github.com/ChupathingyCE/delta-server) | a reference node anyone can run: the game list, device identity, presence, friends, invites and parties (MIT) | draft |
+| [delta-server](https://github.com/ChupathingyCE/delta-server) | a reference node anyone can run: the game list, device identity, social, matchmaking, game files, federation (MIT) | early: not for the open internet yet |
 | yours | any port, fork or tool | welcome: see [ports.md](ports.md) and [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 Chupathingy's game repository checks itself against this spec: a test
@@ -58,14 +87,13 @@ documentation, not in these pages.
 
 | Part | Status |
 | --- | --- |
-| Delta Peer | in use |
-| Delta List | in use |
-| Delta Stats | in use |
-| Delta Control | in use |
-| Delta Link | in use |
+| Delta Peer, List, Stats, Control, Link | in use |
 | Registry | in use; new numbers by pull request |
+| Delta Social, matchmaking included | in use; some parts proposed |
+| Services and game files | in use; game files built, none published yet |
 | Federation | draft: names and the node core built, the rest planned |
-| Delta Social | draft; most of it in use, some parts proposed |
+
+Each part, with its release or month: [roadmap.md](roadmap.md).
 
 ## For developers
 
@@ -135,6 +163,8 @@ of a game.
 | [security.md](security.md) | how Delta treats hostile input, and where each part's checks are |
 | [ports.md](ports.md) | a port's path to playing with everyone, with the reference client and its tools |
 | [forge.md](forge.md) | Forge layout files (`.hmv`), byte by byte, and the checks a reader makes |
+| [compatibility.md](compatibility.md) | what works in each title, file sets, and Legacy play both ways |
+| [roadmap.md](roadmap.md) | each part's status, and what's coming |
 | [federation.md](federation.md) | draft: networks run by different people working together: names, node certificates, signed requests, marks, and networks that don't moderate |
 | [social/](social/README.md) | Delta Social (draft): friends, presence, invites and joins, parties, party chat, chat, voice, clans, platforms, moderation |
 | [MOVING.md](MOVING.md) | what lives in this repository, and what stays with the game |

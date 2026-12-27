@@ -47,3 +47,14 @@ asking players for anything:
   and [peer.md](peer.md#verified-names).
 - Server roles and the control API: [control.md](control.md).
 - What a third-party app may ask for: [clients.md](clients.md).
+
+## Addresses in internet play
+
+Internet play's invites, which Delta shares with OpenCE, let a host and its
+joiners find each other's addresses. Anyone who has a game's invite can find
+out the host's internet address, and a public game's invite is listed for
+everyone (games are public by default). Players who join a public game can
+have their addresses seen by anyone watching that invite. Delta doesn't
+change that. A player who wants to stay private sets `network.host_public =
+false` and sends invites only to people they trust
+([privacy.md](https://github.com/ChupathingyCE/chupathingyce/blob/main/docs/privacy.md#your-internet-address)).

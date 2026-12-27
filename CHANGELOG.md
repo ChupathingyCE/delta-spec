@@ -2,7 +2,22 @@
 
 ## Unreleased
 
-- Delta Peer catches up with 0.9.3 ([peer.md](peer.md)): voice's GAME
+Since 2026-12-09 the spec has followed Delta from Halo 1 to every title.
+Matchmaking went live and is written down as it runs. Halo 2 and Halo 3
+got title numbers, their own lists, playlists and full results, and their
+looks and nameplates ride on the one profile. Halo 1 kept playing with
+OpenCE's 44, 45 and 46. Federation gained the node-to-node core, and
+everything still being designed is marked Planned. New pages:
+[services.md](services.md), [title-results.md](title-results.md),
+[compatibility.md](compatibility.md), [roadmap.md](roadmap.md).
+
+- The README opens with what Delta is, what's new and the compatibility
+  tables; compatibility.md has the full tables (features by title, file
+  sets, Legacy play both ways) and roadmap.md each part's status and
+  what's coming. security.md says what internet play's invites show of a
+  player's address. social/comparison.md is gone: the spec describes
+  Delta, and roadmap.md says what isn't built yet.
+- Delta Peer catches up with 0.9.3 and 0.9.3a ([peer.md](peer.md)): voice's GAME
   channel (5, VOICE_CONFIG's 0x20), Halo 2's own voice rules applied by the
   host; the Xbox plays network co-op of up to 4 and hosts 8 in online games
   (registry.json's platform policy); Gun Game and Infection in the game
