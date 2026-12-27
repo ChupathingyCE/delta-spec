@@ -441,6 +441,8 @@ for a certificate that chains to the root keys of the network that set it.
 | Mark | Name | Meaning |
 | --- | --- | --- |
 | 0x01000000 | `developer` | a developer of the issuing network's project |
+| 0x02000000 | `tester` | a tester of the issuing network's project |
+| 0x04000000 | `lead` | the issuing network's project lead |
 
 ## Report reasons
 
@@ -481,6 +483,8 @@ line feed and part of the label.
 | --- | --- | --- |
 | `chupathingy identity issuer v1\n` | signature | the issuer certificate (CISS) ([link.md](link.md)) |
 | `chupathingy device cert v1\n` | signature | a device certificate (CDEV) ([link.md](link.md)) |
+| `chupathingy nameplate v1\n` | signature | a nameplate grant (CPLT) ([link.md](link.md#nameplates)) |
+| `chupathingy grant v1\n` | signature | a grant record (CGRT), draft ([link.md](link.md#grants-draft)) |
 | `chupathingy device revocations v1\n` | signature | the revocation list (CREV) ([link.md](link.md)) |
 | `chupathingy device id\n` | hash | a device ID: the first 16 bytes of SHA-256 of the label and the key ([link.md](link.md)) |
 | `chupathingy legacy enroll v1\n` | signature | enrolling a device with a player key ([link.md](link.md)) |
