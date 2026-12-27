@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Delta Peer catches up with 0.9.3 ([peer.md](peer.md)): voice's GAME
+  channel (5, VOICE_CONFIG's 0x20), Halo 2's own voice rules applied by the
+  host; the Xbox plays network co-op of up to 4 and hosts 8 in online games
+  (registry.json's platform policy); Gun Game and Infection in the game
+  modes layer; a client refuses Content Evolved's modded games before
+  joining, with what they play; reports from unverified players of one
+  address share one limit; a server line repeated within 2 seconds shows
+  once; a player blocked on the profile is never played in voice; more
+  look-alike folds in names (full-width letters, the circled a's, combining
+  marks) and an admin can clear or move a look-alike mark.
 - Federation is a draft now, with each piece's status
   ([federation.md](federation.md)). New: node certificates (CNOD, the
   network's roots vouching for a node key, an issuer key and the network's
