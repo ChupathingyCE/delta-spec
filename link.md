@@ -27,8 +27,13 @@
 - **Profiles are site accounts.** On Chupathingy's network a Delta profile
   is an account on the site. From the new site's launch (2026-12-30) it
   needs a confirmed email and two-step sign-in (an authenticator app, with
-  recovery codes); accounts made before then get 30 days to turn on
-  two-step and 90 days to add an email.
+  recovery codes). Profiles made before 2026-12-31 (UTC) have 30 days from
+  then to add both: their account pages work meanwhile, with a line saying
+  what's missing and how many days are left. After that, the account pages
+  send them to add a confirmed email (one still waiting for its link
+  doesn't count), then to turn on two-step. A server with account mail off
+  asks for no email, since it can't confirm one. Signing in from a game
+  doesn't change.
   Another network decides its own rules: a node may run with device keys
   alone ([federation.md](federation.md#plain-accounts)).
 - **Looks are kept on the profile.** Each title's look (Halo 2's

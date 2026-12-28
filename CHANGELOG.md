@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Accounts ([link.md](link.md#profiles)): profiles made before 2026-12-31
+  (UTC) get 30 days from then to add a confirmed email and two-step
+  sign-in, both on the same clock (it said 30 days for two-step and 90 for
+  the email). After the 30 days the account pages need both, the email
+  only where the server sends account mail.
 - Donated servers (Planned, February-March): a server is donated to the
   home network of whoever runs it, whichever that is, and every network runs the
   same steps ([federation.md](federation.md#donated-servers-planned)).
