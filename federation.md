@@ -374,6 +374,14 @@ Players from networks the home network trusts can be matched onto a
 donated server, under the home network's rules. Donors get credit (an
 opt-in name on the roster, a badge tier), never perks in a game.
 
+**First, a pilot on Chupathingy's network**, planned with its new site's
+launch. It's invite only: staff invite a host, the server passes the
+automatic checks, and staff approve it. A pilot server serves
+Chupathingy's network alone and, like every matchmaking server, is on no
+list. Players see one line saying who donated it. Donating to other
+networks, the players' signed reports and the public roster come after
+the pilot.
+
 ## Order of work
 
 1. Client IDs and scopes for apps (done).
