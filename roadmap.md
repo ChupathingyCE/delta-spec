@@ -31,7 +31,9 @@ the original games had: [online-features.md](online-features.md).
 | Network-wide bans and appeals | Planned | January-February |
 | Federation: names, the node core, friends and presence between networks ([federation.md](federation.md)) | In testing | between two test networks on separate domains |
 | Federation in games and play across networks | Planned | February-March |
-| Donated matchmaking servers | Planned | February-March |
+| Donated matchmaking servers: an invite-only pilot on Chupathingy's network ([federation.md](federation.md#donated-servers-planned)) | Planned (pilot) | with the new site's launch |
+| Donated matchmaking servers on every network | Planned | February-March |
+| Referral rewards: your own invite link (Discord or Delta), and a reward once a friend who used it links a profile and plays a few online games | Planned | after the launch |
 | Ranks and ratings | Planned | January-February, after per-title stats |
 | Veto and lobby votes | Planned | January-February |
 | File share, screenshots, achievements, heatmaps for Halo 2 and Halo 3 | Planned | January-February |

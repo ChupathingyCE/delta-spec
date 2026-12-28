@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Donated servers start as an invite-only pilot on Chupathingy's network
+  (Planned, with its new site's launch): staff invite, automatic checks,
+  staff approval, a line naming the donor
+  ([federation.md](federation.md#donated-servers-planned)). Roadmap:
+  referral rewards are planned after the launch.
 - Ports ([ports.md](ports.md#what-we-do-on-our-side-for-a-slow-console)):
   how long our hosts wait for a silent machine. A joiner's first frames
   after loading may be silent up to 3 minutes at a time, for at most 10
