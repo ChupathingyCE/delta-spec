@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Ports ([ports.md](ports.md#what-we-do-on-our-side-for-a-slow-console)):
+  how long our hosts wait for a silent machine. A joiner's first frames
+  after loading may be silent up to 3 minutes at a time, for at most 10
+  minutes, until the host has heard it steadily for 10 seconds. Host
+  behavior only; nothing on the wire changes.
 - Service status ([services.md](services.md#service-status)): a network's
   `/status` page and `/status.json` (version 1): each service's state, 90
   days of uptime, outages and maintenance windows, and which days came
