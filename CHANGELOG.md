@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Service status ([services.md](services.md#service-status)): a network's
+  `/status` page and `/status.json` (version 1): each service's state, 90
+  days of uptime, outages and maintenance windows, and which days came
+  from older records. Never hosts, addresses or ports.
 - Accounts ([link.md](link.md#profiles)): profiles made before 2026-12-31
   (UTC) get 30 days from then to add a confirmed email and two-step
   sign-in, both on the same clock (it said 30 days for two-step and 90 for
