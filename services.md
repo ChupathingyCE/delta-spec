@@ -65,7 +65,7 @@ them up with its new site.
 ```json
 {"version": 1, "updated": 1798416000, "overall": "normal",
  "days": ["2026-12-26", "2026-12-27"],
- "groups": [{"name": "Matchmaking", "state": "up", "uptime": [100, 99.9],
+ "groups": [{"name": "Matchmaking", "state": "up", "uptime": [null, 99.9],
              "services": [{"name": "Halo 2 matchmaking", "state": "up", "uptime": [null, 99.9]}]}],
  "outages": [{"service": "Halo 2 matchmaking", "group": "Matchmaking",
               "start": 1798400000, "end": 1798400300, "minutes": 5}],
