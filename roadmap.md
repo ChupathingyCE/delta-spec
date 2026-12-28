@@ -26,6 +26,7 @@ the original games had: [online-features.md](online-features.md).
 | Server badges ([peer.md](peer.md#server-badges)) | Planned | built; no badge keys issued yet |
 | Voice ([peer.md](peer.md#voice)) | Shipped | 0.9.1; Halo 2's GAME channel in 0.9.3a |
 | Game files ([services.md](services.md#game-files)) | In testing | built; no set published yet |
+| Service status ([services.md](services.md#service-status)) | In testing | built; up with the new site |
 | Moderation: server bans and shared ban lists ([control.md](control.md)) | Shipped | Halo 1; Halo 2 and Halo 3 servers January-February |
 | Network-wide bans and appeals | Planned | January-February |
 | Federation: names, the node core, friends and presence between networks ([federation.md](federation.md)) | In testing | between two test networks on separate domains |
