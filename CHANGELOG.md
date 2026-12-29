@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Catch-up with Chupathingy 0.9.3a: test names and file paths that had
+  moved, the ports page's floors, and the roadmap (service status is
+  shipped; bans and appeals are in testing). Matchmaking's standing says
+  how Chupathingy's network gives older profiles 30 days for ranked
+  ([social/matchmaking.md](social/matchmaking.md#standing)).
 - Donated servers start as an invite-only pilot on Chupathingy's network
   (Planned, with its new site's launch): staff invite, automatic checks,
   staff approval, a line naming the donor
