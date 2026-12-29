@@ -236,12 +236,17 @@ go by its network number and its HELLO, game by game. What a slow port does
 need is for our hosts to keep serving its number's layouts. Today that is
 every number from 11 on, and we never drop one ([Principles](versioning.md#principles)).
 
-Planned, not built: a row of its own for each port in the signed legacy
-table, saying the oldest network version our hosts must keep serving for
-that platform and the limits its policy row starts from. That way a port's
-needs can change without a release of ours and without moving the console
-floor for everyone else. Until then, tell us your N when you ask for your
-platform number, and we track it by hand.
+**A floor of your own, if you want one.** From Chupathingy 0.9.2 the signed legacy
+table can carry a floor for each platform: the oldest network version a
+Delta machine of that platform may say in its HELLO and still play with our
+hosts ([Platform floors](versioning.md#platform-floors)). It is yours
+alone: raising it moves no other port's, and our consoles' moves nothing of
+yours. A port has none until it asks for one, and then our hosts play its
+machines at that number and newer. A machine of your platform under it is
+told it needs a newer build instead of joining a game it might not play
+right. That's useful once you ship a fix older builds don't have and you'd
+rather those players update. Ask in the issue for your platform number, or
+any time after; it changes with a new signed table, not a release of ours.
 
 **Room for a slow first frame.** A machine in the game that our host
 hasn't heard from for 15 seconds is dropped. Loading is the exception:

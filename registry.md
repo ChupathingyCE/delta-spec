@@ -2,11 +2,10 @@
 
 Every number Delta assigns, written down in one place. The same data is in
 [registry.json](registry.json), which other projects can read and test
-against. Chupathingy's game repository has a test
-(`tools/test_delta_registry.py`) that fails if its code disagrees with the
-game's own copy of this registry (`docs/delta/registry.json` and
-`registry.md` there), which is kept in step with this one. The test doesn't
-read this repository's files yet.
+against. Chupathingy's game repository keeps its own copy
+(`docs/delta/registry.json` and `registry.md` there). A test there checks
+the titles against its code (`tools/test_titles_registry.py`); the rest is
+kept in step by hand.
 
 Numbers are assigned by pull request to this repository and approved by the
 spec's maintainers ([CONTRIBUTING.md](https://github.com/ChupathingyCE/delta-spec/blob/main/CONTRIBUTING.md#numbers)). Numbers
