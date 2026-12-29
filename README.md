@@ -77,10 +77,10 @@ project, and nothing is secret but signing keys.
 | [delta-server](https://github.com/ChupathingyCE/delta-server) | a reference node anyone can run: the game list, device identity, social, matchmaking, game files, federation (MIT) | early: not for the open internet yet |
 | yours | any port, fork or tool | welcome: see [ports.md](ports.md) and [CONTRIBUTING.md](CONTRIBUTING.md) |
 
-Chupathingy's game repository checks itself against this spec: a test
-there fails when [registry.json](registry.json) and the game's code
-disagree, and the reference client's golden packets are checked against
-the hex examples in [peer.md](peer.md). How Chupathingy implements the spec
+Chupathingy's game repository keeps its own copy of [registry.json](registry.json),
+in step with this one by hand: a test there checks the titles against the
+game's code, and the reference client's golden packets are checked against
+the hex examples in its copy of [peer.md](peer.md). How Chupathingy implements the spec
 (settings, menus, files, where its code is) is on its own side:
 [delta-implementation.md](https://github.com/ChupathingyCE/chupathingyce/blob/main/docs/delta-implementation.md).
 Notes about one implementation stay in that implementation's own

@@ -139,6 +139,11 @@ queue (`banned`), and a playlist may say `"ranked": true` to take only
 profiles in good standing (`standing`: a profile with a confirmed email,
 two-step sign-in and no open ban). Social playlists stay open to guests.
 
+A network may give older profiles time to add the email and two-step. On
+Chupathingy's network, a profile made before 2026-12-31 (UTC) plays ranked
+without them for 30 days, if it has no open ban; its standing says when
+that ends (`grace_ends`).
+
 ## The server
 
 A pool server is linked to its network over Delta Control
